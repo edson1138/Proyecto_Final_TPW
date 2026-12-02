@@ -1,0 +1,786 @@
+<!DOCTYPE html> 
+
+<html lang="es"> 
+<head>
+    
+    <meta charset="UTF-8">
+
+    <!-- Configura la página para que se ajuste automáticamente al tamaño de celulares, tablets y computadoras -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiénes Somos - I.E. N.° 40157 Jorge Luis Borges</title>
+
+        <style>
+       
+            /*  1. ESTILOS GLOBALES Y RESET BÁSICO */
+            * {
+                box-sizing: border-box; /* Incluye padding y bordes en el ancho total */
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+                color: #1f2933;
+                background-color: #f8fafc; /* Fondo general suave */
+                line-height: 1.6;
+            }
+
+            a {
+                color: #0b5e9b;
+                text-decoration: none;
+            }
+
+
+            /* 2. BARRA SUPERIOR INSTITUCIONAL */
+            .topbar {
+                background-color: #073969; /* Azul oscuro institucional */
+                color: white;
+                padding: 10px 5%;
+                font-size: 0.85rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            /* 3. MENÚ DE NAVEGACIÓN STICKY Y ENLACES */
+            .site {
+                position: sticky; /* Mantiene la barra fija arriba al hacer scroll */
+                top: 0;
+                z-index: 1000;
+                background-color: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            }
+
+            .main-nav {
+                width: 90%;
+                max-width: 1180px;
+                margin: 0 auto;
+                padding: 12px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                color: #073969;
+                gap: 12px;
+            }
+
+            .brand-mark {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #073969;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .brand img {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .name {
+                font-size: 0.95rem;
+                font-weight: 800;
+            }
+
+            .sub {
+                color: #4b6375;
+                font-size: 0.8rem;
+                margin-top: 3px;
+            }
+
+            .nav-links {
+                display: flex;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                gap: 20px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .nav-links a {
+                color: #293946;
+                font-size: 0.88rem;
+                font-weight: 650;
+                text-decoration: none;
+                padding-bottom: 6px;
+                position: relative;
+                transition: color 0.3s ease;
+            }
+
+            .nav-links a:hover, .nav-links a.active {
+                color: #0b5e9b;
+            }
+
+            /* Línea deslizante amarilla en el menú al pasar el cursor */
+            .nav-links a::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 0;
+                height: 3px;
+                background-color: #f2bd2e; /* Amarillo institucional */
+                transition: width 0.3s ease;
+            }
+
+            .nav-links a:hover::after, .nav-links a.active::after {
+                width: 100%;
+            }
+            
+             /* =========================================
+               MENU HAMBURGUESA RESPONSIVE
+            ========================================= */
+
+            /* Botón oculto en computadora */
+            .menu-movil {
+                display: none;
+                background-color: #073969;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                padding: 10px 16px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            /* Tablets y celulares */
+            @media (max-width: 900px) {
+
+                .main-nav {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+
+                .menu-movil {
+                    display: block;
+                }
+
+                /* Ocultar menú inicialmente */
+                .nav-links {
+                    display: none;
+                    flex-direction: column;
+                    width: 100%;
+                    gap: 0;
+                    margin-top: 12px;
+                    padding: 0;
+                    background-color: white;
+                    border-top: 1px solid #dce5ef;
+                }
+
+                /* Mostrar menú al presionar el botón */
+                .nav-links.mostrar {
+                    display: flex;
+                }
+
+                .nav-links li {
+                    width: 100%;
+                    list-style: none;
+                }
+
+                .nav-links a {
+                    display: block;
+                    padding: 14px;
+                    text-align: center;
+                    border-bottom: 1px solid #dce5ef;
+                }
+
+                .nav-links a:hover {
+                    background-color: #e5f1fc;
+                }
+
+            }
+
+ /* ==========================================
+           1. MENU DESPLEGABLE NOSOTROS
+        ========================================== */
+
+        /* Posicion del elemento Nosotros */
+        .nav-nosotros {
+            position: relative;
+            list-style: none;
+        }
+
+        /* Boton principal Nosotros */
+        .btn-nosotros {
+            background: transparent;
+            border: none;
+            color: #293946;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.88rem;
+            font-weight: 650;
+            cursor: pointer;
+            padding: 0 0 6px;
+        }
+
+        /* Cambio de color al pasar el mouse */
+        .btn-nosotros:hover {
+            color: #0b5e9b;
+        }
+
+        /* Lista de las cinco paginas */
+        .submenu-nosotros {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background-color: white;
+            padding: 8px 0;
+            margin: 0;
+            list-style: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            z-index: 2000;
+        }
+
+        /* Mostrar las paginas cuando se presione Nosotros */
+        .submenu-nosotros.abierto {
+            display: block;
+        }
+
+        /* Enlaces del submenu */
+        .submenu-nosotros li {
+            width: 100%;
+        }
+
+        .submenu-nosotros li a {
+            display: block;
+            padding: 12px 16px;
+            color: #293946;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        /* Efecto al pasar el cursor */
+        .submenu-nosotros li a:hover {
+            background-color: #e5f1fc;
+            color: #0b5e9b;
+        }
+
+        /* ==========================================
+           2. ADAPTACION PARA CELULARES Y TABLETS
+        ========================================== */
+
+        @media (max-width: 900px) {
+
+            /* Nosotros ocupa todo el ancho disponible */
+            .nav-nosotros {
+                width: 100%;
+            }
+
+            /* Boton Nosotros dentro del menu movil */
+            .btn-nosotros {
+                display: block;
+                width: 100%;
+                padding: 14px;
+                text-align: center;
+                border-bottom: 1px solid #dce5ef;
+            }
+
+            /* Submenu dentro del menu hamburguesa */
+            .submenu-nosotros {
+                position: static;
+                width: 100%;
+                min-width: 0;
+                padding: 0;
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                background-color: #f5f7fa;
+            }
+
+            /* Enlaces de las cinco paginas */
+            .submenu-nosotros li a {
+                text-align: center;
+                padding: 12px;
+            }
+
+        }
+            
+            /* 
+       
+        /* Acomoda el contenido que está dentro del menú */
+        .main {
+            width: min(1180px, 92%); /* La página no se expandirá a más de 1180 píxeles de ancho */
+            min-height: 82px; /* La barra del menú tendrá una altura mínima de 82 píxeles */
+            margin: 0 auto; /* Centra el contenedor horizontalmente en la pantalla */
+            display: flex; /* Coloca el logo a la izquierda y los botones del menú a la derecha */
+            align-items: center; /* Centra verticalmente el logo y los textos */
+            justify-content: space-between; /* Separa los componentes a los extremos */
+            gap: 25px; /* Espacio entre el logo y la lista de navegación */
+        }
+
+        .name {
+            font-size: 0.96rem; /* Tamaño de la letra del nombre */
+            font-weight: 800; /* Aplica negrita (texto más grueso) */
+        }
+
+        .sub {
+            margin-top: 3px; /* Separa un poquito este texto del título superior */
+            color: #4b6375; /* Texto gris azulado */
+            font-size: 0.8rem;
+        }
+
+     
+        /* ENCABEZADO TITULAR CON DEGRADADO */
+        .encabezado-seccion {
+            background: linear-gradient(135deg, #073969, #0b5e9b); /* Mezcla dos azules en diagonal */
+            color: white;
+            padding: 60px 20px; /* Relleno interno arriba/abajo y a los lados */
+            text-align: center; /* Centra el texto */
+        }
+
+        .encabezado-seccion h1 {
+            margin: 0;
+            font-size: 2.8rem; /* Hace el título bastante grande */
+        }
+
+        .encabezado-seccion p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            color: #f2bd2e; /* Subtítulo en color amarillo */
+        }
+
+        /* CAJA O MARCO GENERAL QUE AGRUPA CONTENIDOS */
+        .contenedor-bloque {
+            width: min(1180px, 90%);
+            margin: 40px auto; /* 40px arriba/abajo y centra el contenido en la pantalla */
+        }
+
+        /* ESTILO PARA EL BLOQUE "¿QUIÉNES SON?" */
+        .tarjeta-quienes-somos {
+            background: white; /* Fondo de la tarjeta en blanco */
+            padding: 35px; /* Espacio interior entre el texto y el borde de la tarjeta */
+            border-radius: 16px; /* Redondea las esquinas de la tarjeta */
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06); /* Sombra elegante detrás del cuadro */
+            border-left: 6px solid #073969; /* Coloca una barra decorativa azul al lado izquierdo */
+            margin-bottom: 40px; /* Separa esta tarjeta de los elementos que van más abajo */
+        }
+
+        .tarjeta-quienes-somos h2 {
+            color: #073969;
+            margin-top: 0;
+            font-size: 1.8rem;
+        }
+
+        .tarjeta-quienes-somos p {
+            font-size: 1.05rem;
+            line-height: 1.7; /* Da espacio entre renglones para que sea más fácil de leer */
+            color: #334155;
+            margin: 0;
+        }
+
+        /* ORGANIZACIÓN DE MISIÓN Y VISIÓN */
+        .grid-mision-vision {
+            display: flex;
+            flex-direction: column; /* En teléfonos coloca Misión arriba y Visión abajo */
+            gap: 30px; /* Separación entre ambas cajas */
+            margin-bottom: 50px;
+        }
+
+        /* TARJETAS INDIVIDUALES DE MISIÓN Y VISIÓN */
+        .tarjeta-mv {
+            flex: 1; /* Hace que ambas cajas midan exactamente el mismo tamaño */
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-top: 5px solid #f2bd2e; /* Línea decorativa amarilla en la parte superior */
+        }
+
+        .tarjeta-mv h3 {
+            color: #073969;
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta-mv p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #334155;
+            margin: 0;
+        }
+
+        /* SECCIÓN DE LOS 3 PILARES "¿QUÉ NOS DEFINE?" */
+        .seccion-definicion {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .seccion-definicion h2 {
+            color: #073969;
+            text-align: center;
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 35px;
+        }
+
+        /* Rejilla para organizar los 3 pilares */
+        .grid-definicion {
+            display: flex;
+            flex-direction: column; /* Por defecto (celulares): Uno sobre otro */
+            gap: 25px;
+        }
+
+        /* Cada una de las 3 tarjetas de definición */
+        .item-definicion {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0; /* Borde muy delgado gris */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Prepara la caja para animarse */
+        }
+
+        /* Efecto al pasar el ratón por encima de uno de los pilares */
+        .item-definicion:hover {
+            transform: translateY(-5px); /* Eleva la tarjeta 5 píxeles hacia arriba */
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1); /* Aumenta su sombra para dar la ilusión de que flota */
+        }
+
+        .item-definicion h3 {
+            color: #073969;
+            margin-top: 0;
+            font-size: 1.2rem;
+            border-bottom: 2px solid #f2bd2e; /* Pequeña línea amarilla bajo el título */
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .item-definicion p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #475569;
+            margin-bottom: 0;
+        }
+
+        /* PIE DE PÁGINA (FOOTER) */
+        .pie-pagina {
+            background-color: #073969;
+            color: white;
+            padding: 50px 0 20px 0;
+            margin-top: 80px;
+        }
+
+        .pie-contenedor {
+            width: min(1180px, 90%);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column; /* En teléfonos, una columna debajo de la otra */
+            gap: 30px;
+        }
+
+        .pie-columna {
+            flex: 1;
+        }
+
+        .pie-columna h4 {
+            color: #f2bd2e;
+            font-size: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .pie-columna p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+            margin: 6px 0;
+        }
+
+        .pie-enlaces {
+            list-style: none; /* Quita los puntos de la lista */
+            padding: 0;
+            margin: 0;
+        }
+
+        .pie-enlaces li {
+            margin-bottom: 12px;
+        }
+
+        .pie-enlaces a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .pie-enlaces a:hover {
+            color: #f2bd2e; /* Cambia a amarillo cuando pasas el ratón encima */
+        }
+
+        .pie-derechos {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.15); /* Línea divisoria semi-transparente */
+            margin-top: 40px;
+            padding-top: 20px;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        /* 
+           ========================================================================
+           REGLAS DE ADAPTABILIDAD (MEDIA QUERIES)
+           Permiten cambiar el diseño dependiendo de si la pantalla es de una
+           computadora o de un celular.
+           ========================================================================
+        */
+
+        /* Si la pantalla tiene un ancho mínimo de 768 píxeles (tablets o computadoras): */
+        @media (min-width: 768px) {
+            .grid-mision-vision {
+                flex-direction: row; /* Coloca Misión y Visión una al lado de la otra */
+            }
+
+            .grid-definicion {
+                flex-direction: row; /* Coloca los 3 pilares en una sola fila de 3 columnas */
+            }
+
+            .pie-contenedor {
+                flex-direction: row; /* Coloca las dos partes del pie de página lado a lado */
+                justify-content: space-between;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+    
+
+    <!-- 1. BARRA SUPERIOR AZUL -->
+    <div class="topbar">
+        <span>I.E. N.° 40157 “Jorge Luis Borges” · Miraflores, Arequipa</span>
+        <span>UGEL Arequipa Sur</span>
+    </div>
+
+    <!-- MENU DE NAVEGACION -->
+        <header class="site">
+            <nav class="main-nav">
+
+                <!-- LOGO DE LA INSTITUCION -->
+                <a href="Inicio.html" class="brand">
+                    <img src="../img/JLB.jpg"
+                         alt="Escudo del colegio">
+
+                    <span class="brand-text">
+                        <span class="name">
+                            I.E. N.° 40157 <br>Jorge Luis Borges
+                        </span>
+                    </span>
+                </a>
+
+                <!-- BOTON MENU HAMBURGUESA PARA CELULARES -->
+                <button id="menuMovil"
+                        class="menu-movil"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="enlacesMenu">
+                    ☰ Menú
+                </button>
+
+                <!-- ENLACES DE NAVEGACION -->
+                <ul class="nav-links" id="enlacesMenu">
+
+                    <li>
+                        <a href="Inicio.html">Inicio</a>
+                    </li>
+
+                    <!-- GRUPO NOSOTROS -->
+                    <li class="nav-nosotros">
+
+                        <button id="btnNosotros"
+                                class="btn-nosotros"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="submenuNosotros">
+                            Nosotros ▾
+                        </button>
+
+                        <ul class="submenu-nosotros" id="submenuNosotros">
+
+                            <li><a href="QuienesSomos.html" class="active">Quiénes somos</a></li>
+
+                            <li><a href="Ubicacion_1.html">Ubicación</a></li>
+
+                            <li><a href="Contacto.html">Contacto</a></li>
+
+                            <li><a href="convivencia.html">Política y Valores</a></li>
+
+                            <li><a href="GuiaFamilias.html">Guía para familias</a></li>
+
+                        </ul>
+
+                    </li>
+
+                    <li><a href="Logros.html">Logros</a></li>
+
+                    <li><a href="Actividades.html">Actividades</a></li>
+
+                    <li><a href="Articulo.html">Blog</a></li>
+                    
+                    <li><a href="RecursosEducativos.html">Recursos Educativos</a></li>
+                    
+                    <li><a href="AgendaEscolar.html">Agenda Escolar</a></li>
+                <li><a href="Pastoral.html">Pastoral</a></li>
+                    <li><a href="Niveles.html" class="active">Niveles</a></li>
+                    <li><a href="Matricula.html">Matrícula</a></li>
+                </ul>
+
+            </nav>
+        </header>
+
+    <!-- 3. SECCIÓN DE ENCABEZADO TITULAR -->
+    <section class="encabezado-seccion">
+        <!-- <h1> es el título principal y más importante de una página web -->
+        <h1>Conoce Nuestra Institución</h1>
+        <!-- <p> se utiliza para escribir párrafos de texto normal -->
+        <p>Identidad, compromiso y excelencia educativa en Arequipa</p>
+    </section>
+
+    <!-- 
+        <main> le dice a Google que aquí se encuentra el contenido central y 
+        único de esta página web en específico.
+    -->
+    <main class="contenedor-bloque">
+
+        <!-- 4. BLOQUE: ¿QUIÉNES SON? -->
+        <!-- <article> se usa para encerrar un bloque con contenido informativo completo -->
+        <article class="tarjeta-quienes-somos">
+            <!-- <h2> es un título de segundo nivel -->
+            <h2>👥 ¿Quiénes son?</h2>
+            <p>
+                Es una escuela de educación básica regular comprometida con el desarrollo social y educativo de los niños del distrito de Miraflores. El nombre de la institución rinde homenaje al célebre escritor, poeta y ensayista argentino Jorge Luis Borges, uno de los máximos exponentes de la literatura universal del siglo XX.
+            </p>
+        </article>
+
+        <!-- 5. BLOQUE DE MISIÓN Y VISIÓN -->
+        <div class="grid-mision-vision">
+            
+            <!-- Columna Misión -->
+            <article class="tarjeta-mv">
+                <!-- <h3> es un título de tercer nivel (subtítulo) -->
+                <h3>🎯 Misión</h3>
+                <p>
+                    Orientar la formación de los estudiantes para despertar y consolidar sus opciones profesionales futuras, cultivando virtudes y valores fundamentales que impacten de manera positiva en el desarrollo de su localidad, el distrito de Miraflores y la región de Arequipa.
+                </p>
+            </article>
+
+            <!-- Columna Visión -->
+            <article class="tarjeta-mv">
+                <h3>👁️ Visión</h3>
+                <p>
+                    Lograr consolidarse como una institución educativa escolarizada, acreditada y certificada. Busca posicionarse como una comunidad líder que brinde una formación integral de alto nivel académico y humano, preparando a los estudiantes para afrontar los retos del futuro como agentes de cambio a través de tecnología actualizada y personal docente calificado.
+                </p>
+            </article>
+
+        </div>
+
+        <!-- 6. BLOQUE: ¿QUÉ NOS DEFINE COMO COLEGIO? -->
+        <section class="seccion-definicion">
+            <h2>¿Qué nos define como colegio?</h2>
+            
+            <div class="grid-definicion">
+                
+                <!-- Pilar 1 -->
+                <div class="item-definicion">
+                    <h3>📖 Pedagogía Activa</h3>
+                    <p>Clases dinámicas enfocadas en que los niños de primaria aprendan haciendo, investigando y desarrollando su comprensión lectora.</p>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="item-definicion">
+                    <h3>🏆 Logros Escolares</h3>
+                    <p>Impulsamos el talento de nuestros alumnos, lo que nos ha llevado a conseguir primeros puestos en competencias locales e interdistritales.</p>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="item-definicion">
+                    <h3>🏫 Infraestructura y Comunidad</h3>
+                    <p>Ubicados en Arturo Villegas 115, Miraflores, abrimos las puertas a las familias para construir un entorno educativo seguro y con tecnología escolar.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. PIE DE PÁGINA (FOOTER): Va ubicado siempre al final de todo el sitio web -->
+    <footer class="pie-pagina">
+        <div class="pie-contenedor">
+            
+            <!-- Columna 1 del pie de página -->
+            <div class="pie-columna">
+                <!-- <h4> es un título de nivel 4 -->
+                <h4>I.E. N.° 40157 Jorge Luis Borges</h4>
+                <p>Ofrecemos educación primaria pública de calidad, formando niños con virtudes, valores y excelencia académica en el distrito de Miraflores.</p>
+                <p>📍 Calle Arturo Villegas 115, Miraflores - Arequipa</p>
+            </div>
+
+            <!-- Columna 2 del pie de página: Enlaces a redes -->
+            <div class="pie-columna">
+                <h4>Visítanos en nuestras redes</h4>
+                <p>Para más información o consultas directas, contáctanos a través de nuestros canales oficiales:</p>
+                
+                <ul class="pie-enlaces">
+                    <li>
+                        <!-- target="_blank" abre el enlace en una pestaña nueva del navegador -->
+                        <a href="https://web.facebook.com/p/IE-40157-Jorge-Luis-Borges-100063559614949/" target="_blank">
+                            <!-- <strong> resalta el texto poniéndolo en negrita -->
+                            🌐 <strong>Facebook:</strong> I.E. 40157 Jorge Luis Borges
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank">
+                            📸 <strong>Instagram:</strong> @ie_jorgeluisborges
+                        </a>
+                    </li>
+                    <li>
+                        <!-- mailto: le indica a la computadora que abra la aplicación de correos -->
+                        <a href="mailto:contacto@jorgeluisborges.edu.pe">
+                            ✉️ <strong>Correo:</strong> contacto@jorgeluisborges.edu.pe
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Línea final de derechos reservados -->
+        <div class="pie-derechos">
+            <p>© I.E. N.° 40157 Jorge Luis Borges - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+<script src="menu.js" defer></script>
+</body>
+</html>

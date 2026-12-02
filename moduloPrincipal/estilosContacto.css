@@ -1,0 +1,579 @@
+/* Selector universal: aplica box-sizing para evitar deformaciones con borders/paddings */
+/*  1. ESTILOS GLOBALES Y RESET BÁSICO */
+            * {
+                box-sizing: border-box; /* Incluye padding y bordes en el ancho total */
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+                color: #1f2933;
+                background-color: #f8fafc; /* Fondo general suave */
+                line-height: 1.6;
+            }
+
+            a {
+                color: #0b5e9b;
+                text-decoration: none;
+            }
+
+
+            /* 2. BARRA SUPERIOR INSTITUCIONAL */
+            .topbar {
+                background-color: #073969; /* Azul oscuro institucional */
+                color: white;
+                padding: 10px 5%;
+                font-size: 0.85rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            /* 3. MENÚ DE NAVEGACIÓN STICKY Y ENLACES */
+            .site {
+                position: sticky; /* Mantiene la barra fija arriba al hacer scroll */
+                top: 0;
+                z-index: 1000;
+                background-color: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            }
+
+            .main-nav {
+                width: 90%;
+                max-width: 1180px;
+                margin: 0 auto;
+                padding: 12px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                color: #073969;
+                gap: 12px;
+            }
+
+            .brand-mark {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #073969;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .brand img {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .name {
+                font-size: 0.95rem;
+                font-weight: 800;
+            }
+
+            .sub {
+                color: #4b6375;
+                font-size: 0.8rem;
+                margin-top: 3px;
+            }
+
+            .nav-links {
+                display: flex;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                gap: 20px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .nav-links a {
+                color: #293946;
+                font-size: 0.88rem;
+                font-weight: 650;
+                text-decoration: none;
+                padding-bottom: 6px;
+                position: relative;
+                transition: color 0.3s ease;
+            }
+
+            .nav-links a:hover, .nav-links a.active {
+                color: #0b5e9b;
+            }
+
+            /* Línea deslizante amarilla en el menú al pasar el cursor */
+            .nav-links a::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 0;
+                height: 3px;
+                background-color: #f2bd2e; /* Amarillo institucional */
+                transition: width 0.3s ease;
+            }
+
+            .nav-links a:hover::after, .nav-links a.active::after {
+                width: 100%;
+            }
+            .menu-movil {
+                display: none;
+                background: #073969;
+                color: white;
+                border: none;
+                border-radius: 7px;
+                padding: 10px 15px;
+            }
+             /* =========================================
+               MENU HAMBURGUESA RESPONSIVE
+            ========================================= */
+
+            /* Botón oculto en computadora */
+            .menu-movil {
+                display: none;
+                background-color: #073969;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                padding: 10px 16px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            /* Tablets y celulares */
+            @media (max-width: 900px) {
+
+                .main-nav {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+
+                .menu-movil {
+                    display: block;
+                }
+
+                /* Ocultar menú inicialmente */
+                .nav-links {
+                    display: none;
+                    flex-direction: column;
+                    width: 100%;
+                    gap: 0;
+                    margin-top: 12px;
+                    padding: 0;
+                    background-color: white;
+                    border-top: 1px solid #dce5ef;
+                }
+
+                /* Mostrar menú al presionar el botón */
+                .nav-links.mostrar {
+                    display: flex;
+                }
+
+                .nav-links li {
+                    width: 100%;
+                    list-style: none;
+                }
+
+                .nav-links a {
+                    display: block;
+                    padding: 14px;
+                    text-align: center;
+                    border-bottom: 1px solid #dce5ef;
+                }
+
+                .nav-links a:hover {
+                    background-color: #e5f1fc;
+                }
+
+            }
+
+ /* ==========================================
+           1. MENU DESPLEGABLE NOSOTROS
+        ========================================== */
+
+        /* Posicion del elemento Nosotros */
+        .nav-nosotros {
+            position: relative;
+            list-style: none;
+        }
+
+        /* Boton principal Nosotros */
+        .btn-nosotros {
+            background: transparent;
+            border: none;
+            color: #293946;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.88rem;
+            font-weight: 650;
+            cursor: pointer;
+            padding: 0 0 6px;
+        }
+
+        /* Cambio de color al pasar el mouse */
+        .btn-nosotros:hover {
+            color: #0b5e9b;
+        }
+
+        /* Lista de las cinco paginas */
+        .submenu-nosotros {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background-color: white;
+            padding: 8px 0;
+            margin: 0;
+            list-style: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            z-index: 2000;
+        }
+
+        /* Mostrar las paginas cuando se presione Nosotros */
+        .submenu-nosotros.abierto {
+            display: block;
+        }
+
+        /* Enlaces del submenu */
+        .submenu-nosotros li {
+            width: 100%;
+        }
+
+        .submenu-nosotros li a {
+            display: block;
+            padding: 12px 16px;
+            color: #293946;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        /* Efecto al pasar el cursor */
+        .submenu-nosotros li a:hover {
+            background-color: #e5f1fc;
+            color: #0b5e9b;
+        }
+
+        /* ==========================================
+           2. ADAPTACION PARA CELULARES Y TABLETS
+        ========================================== */
+
+        @media (max-width: 900px) {
+
+            /* Nosotros ocupa todo el ancho disponible */
+            .nav-nosotros {
+                width: 100%;
+            }
+
+            /* Boton Nosotros dentro del menu movil */
+            .btn-nosotros {
+                display: block;
+                width: 100%;
+                padding: 14px;
+                text-align: center;
+                border-bottom: 1px solid #dce5ef;
+            }
+
+            /* Submenu dentro del menu hamburguesa */
+            .submenu-nosotros {
+                position: static;
+                width: 100%;
+                min-width: 0;
+                padding: 0;
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                background-color: #f5f7fa;
+            }
+
+            /* Enlaces de las cinco paginas */
+            .submenu-nosotros li a {
+                text-align: center;
+                padding: 12px;
+            }
+
+        }
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* Acomoda el contenido que está dentro del menú */
+.main {
+    width: min(1180px, 92%); /* La página no se expandirá a más de 1180 píxeles de ancho */
+    min-height: 82px; /* La barra del menú tendrá una altura mínima de 82 píxeles */
+    margin: 0 auto; /* Centra el contenedor horizontalmente en la pantalla */
+    display: flex; /* Coloca el logo a la izquierda y los botones del menú a la derecha */
+    align-items: center; /* Centra verticalmente el logo y los textos */
+    justify-content: space-between; /* Separa los componentes a los extremos */
+    gap: 25px; /* Espacio entre el logo y la lista de navegación */
+}
+
+
+.name {
+    font-size: 0.96rem;
+    font-weight: 800;
+}
+
+.sub {
+    margin-top: 3px;
+    color: #4b6375;
+    font-size: 0.8rem;
+}
+
+
+/* ENCABEZADO TITULAR CON DEGRADADO */
+.encabezado-seccion {
+    background: linear-gradient(135deg, #073969, #0b5e9b);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.encabezado-seccion h1 {
+    margin: 0;
+    font-size: 2.8rem;
+}
+
+.encabezado-seccion p {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: #f2bd2e;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor-bloque {
+    width: min(1180px, 90%);
+    margin: 40px auto;
+}
+
+/* ESTRUCTURA DE DOS COLUMNAS */
+.dos-columnas {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* TARJETAS DE CONTENIDO */
+.tarjeta-contacto {
+    flex: 1;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border-top: 5px solid #f2bd2e;
+}
+
+.tarjeta-contacto h2 {
+    color: #073969;
+    font-size: 1.6rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.tarjeta-contacto img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.tarjeta-contacto p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #334155;
+    margin: 10px 0;
+}
+
+/* BOTÓN ESTILIZADO PARA FACEBOOK */
+.boton-facebook {
+    display: inline-block;
+    margin-top: 15px;
+    background-color: #1877f2;
+    color: white;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease;
+}
+
+.boton-facebook:hover {
+    background-color: #0d65d9;
+}
+
+/* ESTILOS DEL FORMULARIO */
+fieldset {
+    border: 1px solid #e2e8f0;
+    padding: 25px;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+legend {
+    color: #073969;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    color: #334155;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #1f2933;
+    background-color: white;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #0b5e9b;
+    box-shadow: 0 0 0 3px rgba(11, 94, 155, 0.15);
+}
+
+input:disabled {
+    background-color: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+button[type="submit"] {
+    margin-top: 20px;
+    width: 100%;
+    background-color: #073969;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #0b5e9b;
+}
+
+/* PIE DE PÁGINA (FOOTER) */
+.pie-pagina {
+    background-color: #073969;
+    color: white;
+    padding: 50px 0 20px 0;
+    margin-top: 80px;
+}
+
+.pie-contenedor {
+    width: min(1180px, 90%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.pie-columna {
+    flex: 1;
+}
+
+.pie-columna h4 {
+    color: #f2bd2e;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.pie-columna p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    margin: 6px 0;
+}
+
+.pie-enlaces {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pie-enlaces li {
+    margin-bottom: 12px;
+}
+
+.pie-enlaces a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s ease;
+}
+
+.pie-enlaces a:hover {
+    color: #f2bd2e;
+}
+
+.pie-derechos {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    margin-top: 40px;
+    padding-top: 20px;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+}
+
+/* REGLAS DE ADAPTABILIDAD */
+@media (min-width: 768px) {
+    .dos-columnas {
+        flex-direction: row;
+    }
+
+    .pie-contenedor {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}

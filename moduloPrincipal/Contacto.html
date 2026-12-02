@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Configura la página para que se ajuste automáticamente al tamaño de celulares, tablets y computadoras -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - I.E. N.° 40157 Jorge Luis Borges</title>
+
+    <link rel="stylesheet" href="estilosContacto.css">
+<link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+    <!-- 1. BARRA SUPERIOR AZUL -->
+    <div class="topbar">
+        <span>I.E. N.° 40157 “Jorge Luis Borges” · Miraflores, Arequipa</span>
+        <span>UGEL Arequipa Sur</span>
+    </div>
+
+   <!-- MENU DE NAVEGACION -->
+        <header class="site">
+            <nav class="main-nav">
+
+                <!-- LOGO DE LA INSTITUCION -->
+                <a href="Inicio.html" class="brand">
+                    <img src="../img/JLB.jpg"
+                         alt="Escudo del colegio">
+
+                    <span class="brand-text">
+                        <span class="name">
+                            I.E. N.° 40157 <br>Jorge Luis Borges
+                        </span>
+                    </span>
+                </a>
+
+                <!-- BOTON MENU HAMBURGUESA PARA CELULARES -->
+                <button id="menuMovil"
+                        class="menu-movil"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="enlacesMenu">
+                    ☰ Menú
+                </button>
+
+                <!-- ENLACES DE NAVEGACION -->
+                <ul class="nav-links" id="enlacesMenu">
+
+                    <li>
+                        <a href="Inicio.html">Inicio</a>
+                    </li>
+
+                    <!-- GRUPO NOSOTROS -->
+                    <li class="nav-nosotros">
+
+                        <button id="btnNosotros"
+                                class="btn-nosotros"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="submenuNosotros">
+                            Nosotros ▾
+                        </button>
+
+                        <ul class="submenu-nosotros" id="submenuNosotros">
+
+                            <li><a href="QuienesSomos.html">Quiénes somos</a></li>
+
+                            <li><a href="Ubicacion_1.html">Ubicación</a></li>
+
+                            <li><a href="Contacto.html" class="active">Contacto</a></li>
+
+                            <li><a href="convivencia.html">Política y Valores</a></li>
+
+                            <li><a href="GuiaFamilias.html">Guía para familias</a></li>
+
+                        </ul>
+
+                    </li>
+
+                    <li><a href="Logros.html">Logros</a></li>
+
+                    <li><a href="Actividades.html">Actividades</a></li>
+
+                    <li><a href="Articulo.html">Blog</a></li>
+                    
+                    <li><a href="RecursosEducativos.html">Recursos Educativos</a></li>
+                    
+                    <li><a href="AgendaEscolar.html">Agenda Escolar</a></li>
+                    <li><a href="Pastoral.html">Pastoral</a></li>
+                    <li><a href="Niveles.html">Niveles</a></li>
+                    <li><a href="Matricula.html">Matrícula</a></li>
+                </ul>
+
+            </nav>
+        </header>
+
+    <!-- 3. SECCIÓN DE ENCABEZADO TITULAR -->
+    <section class="encabezado-seccion">
+        <h1>Ponte en Contacto</h1>
+        <p>Estamos listos para atender tus dudas e información sobre nuestra institución</p>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor-bloque">
+        <div class="dos-columnas">
+            
+            <!-- Columna 1: Tarjeta con datos de la institución -->
+            <article class="tarjeta-contacto">
+                <h2>Información Institucional</h2>
+                <img src="../img/colegio.jpg" alt="I.E. 40157 Jorge Luis Borges">
+                <p><strong>Institución:</strong> I.E. N.° 40157 Jorge Luis Borges</p>
+                <p><strong>Dirección:</strong> Calle Arturo Villegas 115</p>
+                <p><strong>Distrito:</strong> Miraflores - Arequipa</p>
+                <p><strong>Nivel:</strong> Primaria</p>
+                <p><strong>Turno:</strong> Mañana</p>
+
+                <a class="boton-facebook" href="https://web.facebook.com/p/IE-40157-Jorge-Luis-Borges-100063559614949/" target="_blank">
+                    🌐 Visitar Facebook Oficial
+                </a>
+            </article>
+
+            <!-- Columna 2: Tarjeta con el formulario -->
+            <article class="tarjeta-contacto">
+                <form id="formulario" action="#" method="post">
+                    <fieldset>
+                        <legend>Envíanos un mensaje</legend>
+
+                        <label for="institucion">Institución:</label>
+                        <input id="institucion" type="text" value="I.E. 40157 Jorge Luis Borges" disabled>
+
+                        <label for="nombre">Nombre:</label>
+                        <input id="nombre" name="nombre" type="text" placeholder="Escribe tu nombre completó" required>
+
+                        <label for="correo">Correo Electrónico:</label>
+                        <input id="correo" name="correo" type="email" placeholder="ejemplo@correo.com" required>
+
+                        <label for="asunto">Asunto:</label>
+                        <select id="asunto" name="asunto">
+                            <option>Consulta</option>
+                            <option>Información</option>
+                            <option>Matrícula</option>
+                            <option>Otro</option>
+                        </select>
+
+                        <label for="mensaje">Mensaje:</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+                        <button type="submit">Enviar Mensaje</button>
+                    </fieldset>
+                </form>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- 4. PIE DE PÁGINA (FOOTER) -->
+    <footer class="pie-pagina">
+        <div class="pie-contenedor">
+            <div class="pie-columna">
+                <h4>I.E. N.° 40157 Jorge Luis Borges</h4>
+                <p>Ofrecemos educación primaria pública de calidad, formando niños con virtudes, valores y excelencia académica en el distrito de Miraflores.</p>
+                <p>📍 Calle Arturo Villegas 115, Miraflores - Arequipa</p>
+            </div>
+
+            <div class="pie-columna">
+                <h4>Visítanos en nuestras redes</h4>
+                <p>Para más información o consultas directas, contáctanos a través de nuestros canales oficiales:</p>
+                <ul class="pie-enlaces">
+                    <li>
+                        <a href="https://web.facebook.com/p/IE-40157-Jorge-Luis-Borges-100063559614949/" target="_blank">
+                            🌐 <strong>Facebook:</strong> I.E. 40157 Jorge Luis Borges
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="pie-derechos">
+            &copy; I.E. N.° 40157 Jorge Luis Borges - Miraflores, Arequipa. Todos los derechos reservados.
+        </div>
+    </footer>
+<script src="menu.js" defer></script>
+</body>
+</html>

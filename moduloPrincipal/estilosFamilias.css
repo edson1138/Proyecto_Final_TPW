@@ -1,0 +1,664 @@
+
+/*  1. ESTILOS GLOBALES Y RESET BÁSICO */
+            * {
+                box-sizing: border-box; /* Incluye padding y bordes en el ancho total */
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+                color: #1f2933;
+                background-color: #f8fafc; /* Fondo general suave */
+                line-height: 1.6;
+            }
+
+            a {
+                color: #0b5e9b;
+                text-decoration: none;
+            }
+
+
+            /* 2. BARRA SUPERIOR INSTITUCIONAL */
+            .topbar {
+                background-color: #073969; /* Azul oscuro institucional */
+                color: white;
+                padding: 10px 5%;
+                font-size: 0.85rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            /* 3. MENÚ DE NAVEGACIÓN STICKY Y ENLACES */
+            .site {
+                position: sticky; /* Mantiene la barra fija arriba al hacer scroll */
+                top: 0;
+                z-index: 1000;
+                background-color: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            }
+
+            .main-nav {
+                width: 90%;
+                max-width: 1180px;
+                margin: 0 auto;
+                padding: 12px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                color: #073969;
+                gap: 12px;
+            }
+
+            .brand-mark {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #073969;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .brand img {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .name {
+                font-size: 0.95rem;
+                font-weight: 800;
+            }
+
+            .sub {
+                color: #4b6375;
+                font-size: 0.8rem;
+                margin-top: 3px;
+            }
+
+            .nav-links {
+                display: flex;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                gap: 20px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .nav-links a {
+                color: #293946;
+                font-size: 0.88rem;
+                font-weight: 650;
+                text-decoration: none;
+                padding-bottom: 6px;
+                position: relative;
+                transition: color 0.3s ease;
+            }
+
+            .nav-links a:hover, .nav-links a.active {
+                color: #0b5e9b;
+            }
+
+            /* Línea deslizante amarilla en el menú al pasar el cursor */
+            .nav-links a::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 0;
+                height: 3px;
+                background-color: #f2bd2e; /* Amarillo institucional */
+                transition: width 0.3s ease;
+            }
+
+            .nav-links a:hover::after, .nav-links a.active::after {
+                width: 100%;
+            }
+            .menu-movil {
+                display: none;
+                background: #073969;
+                color: white;
+                border: none;
+                border-radius: 7px;
+                padding: 10px 15px;
+            }
+            
+             /* =========================================
+               MENU HAMBURGUESA RESPONSIVE
+            ========================================= */
+
+            /* Botón oculto en computadora */
+            .menu-movil {
+                display: none;
+                background-color: #073969;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                padding: 10px 16px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            /* Tablets y celulares */
+            @media (max-width: 900px) {
+
+                .main-nav {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+
+                .menu-movil {
+                    display: block;
+                }
+
+                /* Ocultar menú inicialmente */
+                .nav-links {
+                    display: none;
+                    flex-direction: column;
+                    width: 100%;
+                    gap: 0;
+                    margin-top: 12px;
+                    padding: 0;
+                    background-color: white;
+                    border-top: 1px solid #dce5ef;
+                }
+
+                /* Mostrar menú al presionar el botón */
+                .nav-links.mostrar {
+                    display: flex;
+                }
+
+                .nav-links li {
+                    width: 100%;
+                    list-style: none;
+                }
+
+                .nav-links a {
+                    display: block;
+                    padding: 14px;
+                    text-align: center;
+                    border-bottom: 1px solid #dce5ef;
+                }
+
+                .nav-links a:hover {
+                    background-color: #e5f1fc;
+                }
+
+            }
+
+ /* ==========================================
+           1. MENU DESPLEGABLE NOSOTROS
+        ========================================== */
+
+        /* Posicion del elemento Nosotros */
+        .nav-nosotros {
+            position: relative;
+            list-style: none;
+        }
+
+        /* Boton principal Nosotros */
+        .btn-nosotros {
+            background: transparent;
+            border: none;
+            color: #293946;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.88rem;
+            font-weight: 650;
+            cursor: pointer;
+            padding: 0 0 6px;
+        }
+
+        /* Cambio de color al pasar el mouse */
+        .btn-nosotros:hover {
+            color: #0b5e9b;
+        }
+
+        /* Lista de las cinco paginas */
+        .submenu-nosotros {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background-color: white;
+            padding: 8px 0;
+            margin: 0;
+            list-style: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            z-index: 2000;
+        }
+
+        /* Mostrar las paginas cuando se presione Nosotros */
+        .submenu-nosotros.abierto {
+            display: block;
+        }
+
+        /* Enlaces del submenu */
+        .submenu-nosotros li {
+            width: 100%;
+        }
+
+        .submenu-nosotros li a {
+            display: block;
+            padding: 12px 16px;
+            color: #293946;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        /* Efecto al pasar el cursor */
+        .submenu-nosotros li a:hover {
+            background-color: #e5f1fc;
+            color: #0b5e9b;
+        }
+
+        /* ==========================================
+           2. ADAPTACION PARA CELULARES Y TABLETS
+        ========================================== */
+
+        @media (max-width: 900px) {
+
+            /* Nosotros ocupa todo el ancho disponible */
+            .nav-nosotros {
+                width: 100%;
+            }
+
+            /* Boton Nosotros dentro del menu movil */
+            .btn-nosotros {
+                display: block;
+                width: 100%;
+                padding: 14px;
+                text-align: center;
+                border-bottom: 1px solid #dce5ef;
+            }
+
+            /* Submenu dentro del menu hamburguesa */
+            .submenu-nosotros {
+                position: static;
+                width: 100%;
+                min-width: 0;
+                padding: 0;
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                background-color: #f5f7fa;
+            }
+
+            /* Enlaces de las cinco paginas */
+            .submenu-nosotros li a {
+                text-align: center;
+                padding: 12px;
+            }
+
+        }
+
+/* Acomoda el contenido que está dentro del menú */
+.main {
+    width: min(1180px, 92%); /* La página no se expandirá a más de 1180 píxeles de ancho */
+    min-height: 82px; /* La barra del menú tendrá una altura mínima de 82 píxeles */
+    margin: 0 auto; /* Centra el contenedor horizontalmente en la pantalla */
+    display: flex; /* Coloca el logo a la izquierda y los botones del menú a la derecha */
+    align-items: center; /* Centra verticalmente el logo y los textos */
+    justify-content: space-between; /* Separa los componentes a los extremos */
+    gap: 25px; /* Espacio entre el logo y la lista de navegación */
+}
+
+
+
+/* PORTADA PRINCIPAL */
+
+.hero {
+    min-height: 340px;
+    padding: 80px 5%;
+    background-image:
+        linear-gradient(#073969cc, #073969bb),
+        url("../img/colegio.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    animation: aparecer 1.2s ease;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* ANIMACION DEL TITULO */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* BOTONES */
+
+.boton {
+    display: inline-block;
+    background-color: #f2bd2e;
+    color: #073969;
+    padding: 13px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.boton:hover {
+    background-color: #ffda68;
+    transform: scale(1.05);
+}
+
+/* CONTENEDOR */
+
+.contenedor {
+    max-width: 1150px;
+    width: 92%;
+    margin: 40px auto;
+}
+
+/* FLEXBOX - PRESENTACION */
+
+.presentacion {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 55px;
+}
+
+.presentacion-texto {
+    flex: 2;
+}
+
+.presentacion h2 {
+    color: #073969;
+}
+
+.presentacion p {
+    line-height: 1.7;
+}
+
+/* NUESTRO COMPROMISO */
+
+.mensaje {
+    flex: 1;
+    background-color: #e5f1fc;
+    padding: 25px;
+    border-left: 5px solid #0b75bc;
+    border-radius: 10px;
+}
+
+.mensaje h3 {
+    color: #073969;
+}
+
+/* TITULOS */
+
+.titulo {
+    text-align: center;
+    color: #073969;
+    font-size: 28px;
+}
+
+.subtitulo {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #536575;
+}
+
+/* GRID LAYOUT - TARJETAS */
+
+.grid-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* DISEÑO DE TARJETAS */
+
+.tarjeta {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000018;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px #00000030;
+}
+
+/* IMAGENES RESPONSIVAS */
+
+.tarjeta > img {
+    width: 100%;
+    max-width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.tarjeta-texto {
+    padding: 20px;
+}
+
+.tarjeta h3 {
+    color: #073969;
+}
+
+.tarjeta p {
+    line-height: 1.6;
+}
+
+/* ICONOS SVG PEQUEÑOS */
+
+.tarjeta img.icono,
+.mensaje img.icono {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* PREGUNTAS FRECUENTES */
+
+.preguntas {
+    margin-top: 60px;
+    margin-bottom: 50px;
+}
+
+.preguntas details {
+    background-color: white;
+    padding: 18px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border-left: 4px solid #f2bd2e;
+}
+
+.preguntas summary {
+    color: #073969;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.preguntas details p {
+    line-height: 1.6;
+}
+
+/* SECCION CONTACTO */
+
+.seccion-contacto {
+    text-align: center;
+    background-color: #073969;
+    color: white;
+    padding: 40px 20px;
+    border-radius: 12px;
+}
+
+.seccion-contacto p {
+    margin-bottom: 25px;
+}
+
+/* DOCUMENTOS DESCARGABLES */
+
+.descargas {
+    background-color: #e5f1fc;
+    text-align: center;
+    padding: 35px 20px;
+    margin: 40px 0;
+    border-radius: 12px;
+}
+
+.descargas h2 {
+    color: #073969;
+}
+
+.descargas p {
+    margin-bottom: 25px;
+}
+
+/* BOTON PARA DESCARGAR PDF */
+
+.boton-pdf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #073969;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.boton-pdf:hover {
+    background-color: #0b75bc;
+    transform: scale(1.05);
+}
+
+.icono-pdf {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    background-color: #05294d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+/* DISEÑO RESPONSIVO PARA TABLETS */
+
+@media (max-width: 1000px) {
+    .grid-tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .main-nav {
+        justify-content: center;
+    }
+}
+
+/* DISEÑO RESPONSIVO PARA CELULARES */
+
+@media (max-width: 600px) {
+    .topbar {
+        justify-content: center;
+        text-align: center;
+    }
+    .main-nav {
+        flex-direction: column;
+    }
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+    .hero {
+        min-height: 280px;
+        padding: 55px 20px;
+    }
+    .hero h1 {
+        font-size: 30px;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+    .presentacion {
+        flex-direction: column;
+    }
+    .grid-tarjetas {
+        grid-template-columns: 1fr;
+    }
+    .titulo {
+        font-size: 24px;
+    }
+    .boton-pdf {
+        max-width: 100%;
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+}
+
+/* ACCESIBILIDAD DE ANIMACIONES */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .hero h1 {
+        animation: none;
+    }
+    .tarjeta,
+    .boton,
+    .boton-pdf,
+    .nav-links a {
+        transition: none;
+    }
+} 

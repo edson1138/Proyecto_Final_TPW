@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Política de Convivencia y Valores - I.E. N.° 40157 Jorge Luis Borges</title>
+
+        <style>
+            /*  1. ESTILOS GLOBALES Y RESET BÁSICO */
+            * {
+                box-sizing: border-box; /* Incluye padding y bordes en el ancho total */
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+                color: #1f2933;
+                background-color: #f8fafc; /* Fondo general suave */
+                line-height: 1.6;
+            }
+
+            a {
+                color: #0b5e9b;
+                text-decoration: none;
+            }
+
+            img, iframe {
+                max-width: 100%;
+                height: auto;
+            }
+
+            /* 2. BARRA SUPERIOR INSTITUCIONAL */
+            .topbar {
+                background-color: #073969; /* Azul oscuro institucional */
+                color: white;
+                padding: 10px 5%;
+                font-size: 0.85rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            /* 3. MENÚ DE NAVEGACIÓN STICKY Y ENLACES */
+            .site {
+                position: sticky; /* Mantiene la barra fija arriba al hacer scroll */
+                top: 0;
+                z-index: 1000;
+                background-color: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            }
+
+            .main-nav {
+                width: 90%;
+                max-width: 1180px;
+                margin: 0 auto;
+                padding: 12px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                color: #073969;
+                gap: 12px;
+            }
+
+            .brand-mark {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #073969;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .brand img {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .name {
+                font-size: 0.95rem;
+                font-weight: 800;
+            }
+
+            .sub {
+                color: #4b6375;
+                font-size: 0.8rem;
+                margin-top: 3px;
+            }
+
+            .nav-links {
+                display: flex;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                gap: 20px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .nav-links a {
+                color: #293946;
+                font-size: 0.88rem;
+                font-weight: 650;
+                text-decoration: none;
+                padding-bottom: 6px;
+                position: relative;
+                transition: color 0.3s ease;
+            }
+
+            .nav-links a:hover, .nav-links a.active {
+                color: #0b5e9b;
+            }
+
+            /* Línea deslizante amarilla en el menú al pasar el cursor */
+            .nav-links a::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 0;
+                height: 3px;
+                background-color: #f2bd2e; /* Amarillo institucional */
+                transition: width 0.3s ease;
+            }
+
+            .nav-links a:hover::after, .nav-links a.active::after {
+                width: 100%;
+            }
+
+             /* =========================================
+               MENU HAMBURGUESA RESPONSIVE
+            ========================================= */
+
+            /* Botón oculto en computadora */
+            .menu-movil {
+                display: none;
+                background-color: #073969;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                padding: 10px 16px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            /* Tablets y celulares */
+            @media (max-width: 900px) {
+
+                .main-nav {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+
+                .menu-movil {
+                    display: block;
+                }
+
+                /* Ocultar menú inicialmente */
+                .nav-links {
+                    display: none;
+                    flex-direction: column;
+                    width: 100%;
+                    gap: 0;
+                    margin-top: 12px;
+                    padding: 0;
+                    background-color: white;
+                    border-top: 1px solid #dce5ef;
+                }
+
+                /* Mostrar menú al presionar el botón */
+                .nav-links.mostrar {
+                    display: flex;
+                }
+
+                .nav-links li {
+                    width: 100%;
+                    list-style: none;
+                }
+
+                .nav-links a {
+                    display: block;
+                    padding: 14px;
+                    text-align: center;
+                    border-bottom: 1px solid #dce5ef;
+                }
+
+                .nav-links a:hover {
+                    background-color: #e5f1fc;
+                }
+
+            }
+
+ /* ==========================================
+           1. MENU DESPLEGABLE NOSOTROS
+        ========================================== */
+
+        /* Posicion del elemento Nosotros */
+        .nav-nosotros {
+            position: relative;
+            list-style: none;
+        }
+
+        /* Boton principal Nosotros */
+        .btn-nosotros {
+            background: transparent;
+            border: none;
+            color: #293946;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.88rem;
+            font-weight: 650;
+            cursor: pointer;
+            padding: 0 0 6px;
+        }
+
+        /* Cambio de color al pasar el mouse */
+        .btn-nosotros:hover {
+            color: #0b5e9b;
+        }
+
+        /* Lista de las cinco paginas */
+        .submenu-nosotros {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background-color: white;
+            padding: 8px 0;
+            margin: 0;
+            list-style: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            z-index: 2000;
+        }
+
+        /* Mostrar las paginas cuando se presione Nosotros */
+        .submenu-nosotros.abierto {
+            display: block;
+        }
+
+        /* Enlaces del submenu */
+        .submenu-nosotros li {
+            width: 100%;
+        }
+
+        .submenu-nosotros li a {
+            display: block;
+            padding: 12px 16px;
+            color: #293946;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        /* Efecto al pasar el cursor */
+        .submenu-nosotros li a:hover {
+            background-color: #e5f1fc;
+            color: #0b5e9b;
+        }
+
+        /* ==========================================
+           2. ADAPTACION PARA CELULARES Y TABLETS
+        ========================================== */
+
+        @media (max-width: 900px) {
+
+            /* Nosotros ocupa todo el ancho disponible */
+            .nav-nosotros {
+                width: 100%;
+            }
+
+            /* Boton Nosotros dentro del menu movil */
+            .btn-nosotros {
+                display: block;
+                width: 100%;
+                padding: 14px;
+                text-align: center;
+                border-bottom: 1px solid #dce5ef;
+            }
+
+            /* Submenu dentro del menu hamburguesa */
+            .submenu-nosotros {
+                position: static;
+                width: 100%;
+                min-width: 0;
+                padding: 0;
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                background-color: #f5f7fa;
+            }
+
+            /* Enlaces de las cinco paginas */
+            .submenu-nosotros li a {
+                text-align: center;
+                padding: 12px;
+            }
+
+        }
+            
+            /* 4. CABECERA DE LA PÁGINA INTERNA */
+            .page-head {
+                width: min(1180px, 92%);
+                margin: 2.5rem auto 0;
+                padding: 1.5rem 0 1rem;
+                border-left: 6px solid #073969; /* Borde lateral decorativo */
+                padding-left: 1.2rem;
+            }
+
+            .page-head p.eyebrow {
+                margin: 0 0 .3rem;
+                color: #4b6375;
+                font-size: .9rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .page-head h1 {
+                font-size: 2rem;
+                color: #073969;
+                margin: 0 0 .4em;
+                font-weight: 800;
+            }
+
+            .page-head p.lead {
+                color: #4b6375;
+                max-width: 78ch;
+                margin-top: .4rem;
+                font-size: 1.02rem;
+            }
+            /*  1. ESTILOS GLOBALES Y RESET BÁSICO */
+            * {
+                box-sizing: border-box; /* Incluye padding y bordes en el ancho total */
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+                color: #1f2933;
+                background-color: #f8fafc; /* Fondo general suave */
+                line-height: 1.6;
+            }
+
+            a {
+                color: #0b5e9b;
+                text-decoration: none;
+            }
+
+            img, iframe {
+                max-width: 100%;
+                height: auto;
+            }
+
+            /* 2. BARRA SUPERIOR INSTITUCIONAL */
+            .topbar {
+                background-color: #073969; /* Azul oscuro institucional */
+                color: white;
+                padding: 10px 5%;
+                font-size: 0.85rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            /* 3. MENÚ DE NAVEGACIÓN STICKY Y ENLACES */
+            .site {
+                position: sticky; /* Mantiene la barra fija arriba al hacer scroll */
+                top: 0;
+                z-index: 1000;
+                background-color: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            }
+
+            .main-nav {
+                width: 90%;
+                max-width: 1180px;
+                margin: 0 auto;
+                padding: 12px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                color: #073969;
+                gap: 12px;
+            }
+
+            .brand-mark {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #073969;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .brand img {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .name {
+                font-size: 0.95rem;
+                font-weight: 800;
+            }
+
+            .sub {
+                color: #4b6375;
+                font-size: 0.8rem;
+                margin-top: 3px;
+            }
+
+            .nav-links {
+                display: flex;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                gap: 20px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .nav-links a {
+                color: #293946;
+                font-size: 0.88rem;
+                font-weight: 650;
+                text-decoration: none;
+                padding-bottom: 6px;
+                position: relative;
+                transition: color 0.3s ease;
+            }
+
+            .nav-links a:hover, .nav-links a.active {
+                color: #0b5e9b;
+            }
+
+            /* Línea deslizante amarilla en el menú al pasar el cursor */
+            .nav-links a::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 0;
+                height: 3px;
+                background-color: #f2bd2e; /* Amarillo institucional */
+                transition: width 0.3s ease;
+            }
+
+            .nav-links a:hover::after, .nav-links a.active::after {
+                width: 100%;
+            }
+
+            /* 4. CABECERA DE LA PÁGINA INTERNA */
+            .page-head {
+                width: min(1180px, 92%);
+                margin: 2.5rem auto 0;
+                padding: 1.5rem 0 1rem;
+                border-left: 6px solid #073969; /* Borde lateral decorativo */
+                padding-left: 1.2rem;
+            }
+
+            .page-head p.eyebrow {
+                margin: 0 0 .3rem;
+                color: #4b6375;
+                font-size: .9rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .page-head h1 {
+                font-size: 2rem;
+                color: #073969;
+                margin: 0 0 .4em;
+                font-weight: 800;
+            }
+
+            .page-head p.lead {
+                color: #4b6375;
+                max-width: 78ch;
+                margin-top: .4rem;
+                font-size: 1.02rem;
+            }
+            /*  1. ESTILOS GLOBALES Y RESET BÁSICO */
+            * {
+                box-sizing: border-box; /* Incluye padding y bordes en el ancho total */
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+                color: #1f2933;
+                background-color: #f8fafc; /* Fondo general suave */
+                line-height: 1.6;
+            }
+
+            a {
+                color: #0b5e9b;
+                text-decoration: none;
+            }
+
+            img, iframe {
+                max-width: 100%;
+                height: auto;
+            }
+
+            /* 2. BARRA SUPERIOR INSTITUCIONAL */
+            .topbar {
+                background-color: #073969; /* Azul oscuro institucional */
+                color: white;
+                padding: 10px 5%;
+                font-size: 0.85rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            /* 3. MENÚ DE NAVEGACIÓN STICKY Y ENLACES */
+            .site {
+                position: sticky; /* Mantiene la barra fija arriba al hacer scroll */
+                top: 0;
+                z-index: 1000;
+                background-color: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            }
+
+            .main-nav {
+                width: 90%;
+                max-width: 1180px;
+                margin: 0 auto;
+                padding: 12px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                color: #073969;
+                gap: 12px;
+            }
+
+            .brand-mark {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #073969;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .brand img {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .name {
+                font-size: 0.95rem;
+                font-weight: 800;
+            }
+
+            .sub {
+                color: #4b6375;
+                font-size: 0.8rem;
+                margin-top: 3px;
+            }
+
+            .nav-links {
+                display: flex;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                gap: 20px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .nav-links a {
+                color: #293946;
+                font-size: 0.88rem;
+                font-weight: 650;
+                text-decoration: none;
+                padding-bottom: 6px;
+                position: relative;
+                transition: color 0.3s ease;
+            }
+
+            .nav-links a:hover, .nav-links a.active {
+                color: #0b5e9b;
+            }
+
+            /* Línea deslizante amarilla en el menú al pasar el cursor */
+            .nav-links a::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 0;
+                height: 3px;
+                background-color: #f2bd2e; /* Amarillo institucional */
+                transition: width 0.3s ease;
+            }
+
+            .nav-links a:hover::after, .nav-links a.active::after {
+                width: 100%;
+            }
+
+            /* 4. CABECERA DE LA PÁGINA INTERNA */
+            .page-head {
+                width: min(1180px, 92%);
+                margin: 2.5rem auto 0;
+                padding: 1.5rem 0 1rem;
+                border-left: 6px solid #073969; /* Borde lateral decorativo */
+                padding-left: 1.2rem;
+            }
+
+            .page-head p.eyebrow {
+                margin: 0 0 .3rem;
+                color: #4b6375;
+                font-size: .9rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .page-head h1 {
+                font-size: 2rem;
+                color: #073969;
+                margin: 0 0 .4em;
+                font-weight: 800;
+            }
+
+            .page-head p.lead {
+                color: #4b6375;
+                max-width: 78ch;
+                margin-top: .4rem;
+                font-size: 1.02rem;
+            }
+
+            /* 5. CONTENIDO Y DISEÑO DE LAS TARJETAS (HOVER) */
+            main {
+                width: min(1180px, 92%);
+                margin: 0 auto;
+                padding: 1rem 0 3.5rem;
+            }
+
+            section.block {
+                margin-top: 3rem;
+            }
+
+            section.block > h2 {
+                font-size: 1.4rem;
+                color: #073969;
+                font-weight: 700;
+                margin: 0 0 .4em;
+                display: flex;
+                align-items: center;
+                gap: .6rem;
+            }
+
+            /* Viñeta circular amarilla en los títulos de sección */
+            section.block > h2::before {
+                content: "";
+                width: 10px;
+                height: 10px;
+                background: #f2bd2e;
+                border-radius: 50%;
+                flex-shrink: 0;
+            }
+
+            section.block > p.section-sub {
+                color: #4b6375;
+                max-width: 78ch;
+                margin-top: .2rem;
+                font-size: 0.95rem;
+            }
+
+            /* Contenedor en cuadrícula flexible para las tarjetas */
+            .achievements {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 1.5rem;
+                margin-top: 1.4rem;
+            }
+
+            /* Estilo base de cada tarjeta de pilar */
+            .achievement-card {
+                background: #ffffff;
+                border: 2px solid #e2e8f0;
+                padding: 1.5rem;
+                display: flex;
+                gap: 1.2rem;
+                border-radius: 10px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+                /* Transición fluida para la animación al pasar el mouse */
+                transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+                cursor: pointer;
+            }
+
+            /* EFECTO HOVER: Eleva la tarjeta, cambia el borde a azul y aclara el fondo */
+            .achievement-card:hover {
+                transform: translateY(-5px);
+                border-color: #073969;
+                background-color: #eef5fc; /* Fondo azulado clarito al pasar el cursor */
+                box-shadow: 0 10px 22px rgba(7, 57, 105, 0.12);
+            }
+
+            /* Contenedor del icono circular */
+            .achievement-icon {
+                width: 52px;
+                height: 52px;
+                border-radius: 50%;
+                background: #073969;
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                transition: background-color 0.3s ease;
+            }
+
+            /* El icono cambia a amarillo cuando el usuario pasa la flecha sobre la tarjeta */
+            .achievement-card:hover .achievement-icon {
+                background: #f2bd2e;
+                color: #073969;
+            }
+
+            .achievement-content {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                width: 100%;
+            }
+
+            .achievement-card h3 {
+                font-size: 1.1rem;
+                color: #073969;
+                font-weight: 700;
+                margin: 0 0 .4rem;
+            }
+
+            .achievement-card p {
+                margin: 0 0 1rem 0;
+                color: #4b6375;
+                font-size: .92rem;
+                line-height: 1.5;
+            }
+
+            /* Etiqueta institucional (Badge) inferior */
+            .achievement-card .tag {
+                display: inline-block;
+                font-size: .78rem;
+                font-weight: 700;
+                color: #073969;
+                background: #e2e8f0;
+                padding: .3rem .7rem;
+                border-radius: 4px;
+                width: fit-content;
+                transition: background-color 0.3s ease;
+            }
+
+            .achievement-card:hover .tag {
+                background: #ffffff; /* La etiqueta se vuelve blanca para contraste en hover */
+            }
+
+            /* 6. CAJA DE MARCO LEGAL (CON HOVER) */
+            .legal-box {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-left: 6px solid #073969; /* Franja lateral azul distintiva */
+                padding: 2rem;
+                border-radius: 0 8px 8px 0;
+                margin-top: 1.4rem;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                transition: background-color 0.3s ease;
+            }
+
+            .legal-box:hover {
+                background-color: #f1f5f9; /* Cambio de color sutil al pasar el cursor */
+            }
+
+            .legal-box h3 {
+                color: #073969;
+                margin: 0;
+                font-size: 1.25rem;
+            }
+
+            .legal-box p {
+                color: #4b6375;
+                margin: 0;
+                line-height: 1.7;
+                font-size: 0.98rem;
+            }
+
+            .legal-badge {
+                display: inline-block;
+                background: #e2e8f0;
+                color: #073969;
+                font-size: 0.8rem;
+                font-weight: 700;
+                padding: 0.25rem 0.75rem;
+                border-radius: 4px;
+                width: fit-content;
+            }
+
+            /* 7. PIE DE PÁGINA (FOOTER) */
+            footer {
+                background-color: #073969;
+                color: white;
+                padding: 40px 0 20px 0;
+                margin-top: 60px;
+            }
+
+            .footer-content {
+                width: 90%;
+                max-width: 1180px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+
+            .footer-col-1 {
+                flex: 1;
+                min-width: 280px;
+            }
+
+            .footer-col-2 {
+                flex: 1;
+                min-width: 280px;
+                text-align: right;
+            }
+
+            .footer-bottom {
+                text-align: center;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                margin-top: 30px;
+                padding-top: 15px;
+                font-size: 0.85rem;
+                color: #cbd5e1;
+            }
+
+            @media (max-width: 768px) {
+                .footer-col-2 {
+                    text-align: left;
+                }
+            }
+        </style>
+    <link rel="stylesheet" href="menu.css">
+    </head>
+
+    <body>
+
+        <!-- BARRA SUPERIOR -->
+        <div class="topbar">
+            <span>I.E. N.° 40157 “Jorge Luis Borges” · Miraflores, Arequipa</span>
+            <span>UGEL Arequipa Sur</span>
+        </div>
+
+       <!-- MENU DE NAVEGACION -->
+        <header class="site">
+            <nav class="main-nav">
+
+                <!-- LOGO DE LA INSTITUCION -->
+                <a href="Inicio.html" class="brand">
+                    <img src="../img/JLB.jpg"
+                         alt="Escudo del colegio">
+
+                    <span class="brand-text">
+                        <span class="name">
+                            I.E. N.° 40157 <br>Jorge Luis Borges
+                        </span>
+                    </span>
+                </a>
+
+                <!-- BOTON MENU HAMBURGUESA PARA CELULARES -->
+                <button id="menuMovil"
+                        class="menu-movil"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="enlacesMenu">
+                    ☰ Menú
+                </button>
+
+                <!-- ENLACES DE NAVEGACION -->
+                <ul class="nav-links" id="enlacesMenu">
+
+                    <li>
+                        <a href="Inicio.html">Inicio</a>
+                    </li>
+
+                    <!-- GRUPO NOSOTROS -->
+                    <li class="nav-nosotros">
+
+                        <button id="btnNosotros"
+                                class="btn-nosotros"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="submenuNosotros">
+                            Nosotros ▾
+                        </button>
+
+                        <ul class="submenu-nosotros" id="submenuNosotros">
+
+                            <li><a href="QuienesSomos.html">Quiénes somos</a></li>
+
+                            <li><a href="Ubicacion_1.html">Ubicación</a></li>
+
+                            <li><a href="Contacto.html">Contacto</a></li>
+
+                            <li><a href="convivencia.html" class="active">Política y Valores</a></li>
+
+                            <li><a href="GuiaFamilias.html">Guía para familias</a></li>
+
+                        </ul>
+
+                    </li>
+
+                    <li><a href="Logros.html">Logros</a></li>
+
+                    <li><a href="Actividades.html">Actividades</a></li>
+
+                    <li><a href="Articulo.html">Blog</a></li>
+                    
+                    <li><a href="RecursosEducativos.html">Recursos Educativos</a></li>
+                    
+                    <li><a href="AgendaEscolar.html">Agenda Escolar</a></li>
+                <li><a href="Pastoral.html">Pastoral</a></li>
+                    <li><a href="Niveles.html" >Niveles</a></li>
+                    <li><a href="Matricula.html">Matrícula</a></li>
+                </ul>
+
+            </nav>
+        </header>
+
+        <!-- ENCABEZADO DE LA SECCIÓN -->
+        <div class="page-head">
+            <p class="eyebrow">Compromiso institucional y ético</p>
+            <h1>Política de Convivencia Escolar y Mejora Personal</h1>
+            <p class="lead">Nuestros lineamientos institucionales orientados a fomentar un ambiente seguro, inclusivo, de crecimiento personal y de respeto mutuo para toda la comunidad borgeña en Miraflores.</p>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main>
+
+            <!-- SECCIÓN DE PILARES -->
+            <section class="block">
+                <h2>Pilares para el desarrollo y formación integral</h2>
+                <p class="section-sub">Fomentamos hábitos positivos que potencian las virtudes y el carácter humano de cada estudiante desde la etapa primaria.</p>
+
+                <div class="achievements">
+                    <!-- Tarjeta 1 -->
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="achievement-content">
+                            <div>
+                                <h3>Empatía y Respeto Mutuo</h3>
+                                <p>Fomentamos que cada alumno reconozca, valore y respete las diferencias de sus compañeros, creando una convivencia escolar armoniosa y basada en el buen trato cotidiano.</p>
+                            </div>
+                            <span class="tag">Convivencia Escolar</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                        <div class="achievement-content">
+                            <div>
+                                <h3>Superación y Esfuerzo Constante</h3>
+                                <p>Incentivamos la mentalidad de crecimiento personal, donde los desafíos se convierten en oportunidades de aprendizaje y la perseverancia es el motor del éxito estudiantil.</p>
+                            </div>
+                            <span class="tag">Desarrollo Personal</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div class="achievement-content">
+                            <div>
+                                <h3>Responsabilidad Ciudadana</h3>
+                                <p>Promovemos el cuidado activo de los espacios comunes, la puntualidad, la disciplina y el orgullo por los valores cívicos que identifican a nuestra institución en Arequipa.</p>
+                            </div>
+                            <span class="tag">Valores Cívicos</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN MARCO LEGAL -->
+            <section class="block">
+                <h2>Marco legal y normativo institucional</h2>
+                <p class="section-sub">Cumplimiento estricto de las leyes nacionales establecidas para garantizar los derechos y la protección integral de la niñez.</p>
+
+                <div class="legal-box">
+                    <span class="legal-badge">Normativa Oficial del MINEDU</span>
+                    <h3>Ley N.° 29719 - Promoción de la Convivencia sin Violencia Escolar</h3>
+                    <p>Nuestra institución educativa implementa protocolos claros de prevención, orientación y atención oportuna. Aseguramos un entorno libre de hostigamiento, promoviendo canales directos de diálogo abierto entre docentes, padres de familia y estudiantes bajo la supervisión de la UGEL Arequipa Sur.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- PIE DE PÁGINA -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-col-1">
+                    <h4 style="color: #f2bd2e; margin-top: 0;">I.E. N.° 40157 Jorge Luis Borges</h4>
+                    <p>Ofrecemos educación primaria pública de calidad, formando niños con virtudes, valores y excelencia académica en el distrito de Miraflores.</p>
+                </div>
+                <div class="footer-col-2">
+                    <p>📍 Calle Arturo Villegas 115, Miraflores - Arequipa</p>
+                    <p>✉️ contacto@jorgeluisborges.edu.pe</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© I.E. N.° 40157 Jorge Luis Borges - Todos los derechos reservados.</p>
+            </div>
+        </footer>
+<script src="menu.js" defer></script>
+    </body>
+</html>

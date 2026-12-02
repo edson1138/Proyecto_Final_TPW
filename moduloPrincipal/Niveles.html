@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Niveles y grados de educación primaria de la I.E. N.° 40157 Jorge Luis Borges: ciclos, áreas curriculares y horas por grado.">
+    <meta name="keywords" content="niveles, grados, áreas curriculares, primaria, Jorge Luis Borges, Arequipa">
+    <meta name="author" content="I.E. N.° 40157 Jorge Luis Borges">
+    <title>Niveles y Grados - I.E. N.° 40157 Jorge Luis Borges</title>
+
+    <link rel="stylesheet" href="estilosInicio.css">
+    <link rel="stylesheet" href="estilosAvance3.css">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+        <span>I.E. N.° 40157 “Jorge Luis Borges” · Miraflores, Arequipa</span>
+        <span>UGEL Arequipa Sur</span>
+    </div>
+
+    <!-- MENÚ DE NAVEGACIÓN RESPONSIVO -->
+    <header class="site">
+
+        <nav class="main-nav">
+
+            <a href="Inicio.html" class="brand">
+                <img src="../img/JLB.jpg" alt="Escudo del colegio">
+
+                <span class="name">
+                    I.E. N.° 40157<br>
+                    Jorge Luis Borges
+                </span>
+            </a>
+
+            <button id="menuMovil"
+                    class="menu-movil"
+                    type="button"
+                    aria-expanded="false">
+                ☰ Menú
+            </button>
+
+            <ul class="nav-links" id="enlacesMenu">
+
+                <li>
+                    <a href="Inicio.html">Inicio</a>
+                </li>
+
+                <li class="nav-nosotros">
+
+                    <button id="btnNosotros"
+                            class="btn-nosotros"
+                            type="button"
+                            aria-expanded="false">
+                        Nosotros ▾
+                    </button>
+
+                    <ul class="submenu-nosotros" id="submenuNosotros">
+                        <li><a href="QuienesSomos.html">Quiénes somos</a></li>
+                        <li><a href="Ubicacion_1.html">Ubicación</a></li>
+                        <li><a href="Contacto.html">Contacto</a></li>
+                        <li><a href="convivencia.html">Política y Valores</a></li>
+                        <li><a href="GuiaFamilias.html">Guía para familias</a></li>
+                    </ul>
+
+                </li>
+
+                <li><a href="Logros.html">Logros</a></li>
+                <li><a href="Actividades.html">Actividades</a></li>
+                <li><a href="Articulo.html">Blog</a></li>
+                <li><a href="RecursosEducativos.html">Recursos Educativos</a></li>
+                <li><a href="AgendaEscolar.html">Agenda Escolar</a></li>
+                <li><a href="Pastoral.html">Pastoral</a></li>
+                    <li><a href="Niveles.html" class="active">Niveles</a></li>
+                    <li><a href="Matricula.html">Matrícula</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- BANNER -->
+    <section class="banner-principal">
+        <div class="banner-contenido">
+            <p class="banner-etiqueta">Área académica</p>
+            <h1 class="banner-titulo">Niveles y grados de educación primaria</h1>
+            <p class="banner-texto">Conoce los ciclos, las áreas curriculares y las horas semanales de cada grado.</p>
+            <a class="banner-boton" href="Matricula.html">Ir a matrícula 2027</a>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- CICLOS (generado con JavaScript) -->
+        <section class="sec">
+            <h2>Ciclos de la primaria</h2>
+            <div class="grid-ciclos" id="tarjetasCiclos"></div>
+        </section>
+
+        <!-- EXPLORAR UN GRADO -->
+        <section class="sec">
+            <h2>Explora un grado</h2>
+            <p class="intro">Elige un grado para ver sus áreas curriculares y horas semanales.</p>
+
+            <div class="panel">
+                <div class="saludo" id="saludo">Hola, visitante. Escribe tu nombre abajo para personalizar la página.</div>
+
+                <div class="campo" style="margin-bottom:18px;">
+                    <label for="inputNombre">Nombre del estudiante</label>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                        <input type="text" id="inputNombre" placeholder="Escribe el nombre aquí" maxlength="40" style="flex:1;min-width:200px;">
+                        <button class="btn" type="button" id="btnGuardarNombre">Guardar nombre</button>
+                    </div>
+                    <span class="msg" id="msgNombre"></span>
+                </div>
+
+                <div class="botones-grado" id="botonesGrado"></div>
+
+                <div class="resultado" id="resultadoGrado">
+                    <p>Selecciona un grado para comenzar.</p>
+                </div>
+
+                <div class="fila-botones">
+                    <button class="btn" type="button" id="btnDetalle">Ver Detalles</button>
+                    <a class="btn btn-amarillo" href="Matricula.html">Matricular a mi hijo(a)</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUADRO GENERAL -->
+        <section class="sec">
+            <h2>Cuadro general de horas</h2>
+
+            <div class="panel">
+                <button class="btn" type="button" id="btnCuadro">Mostrar cuadro general</button>
+                <div class="tabla-scroll resultado" id="cuadroGeneral" style="margin-top:18px;"></div>
+            </div>
+        </section>
+
+        <!-- ENLACES INTERNOS -->
+        <section class="sec">
+            <div class="panel">
+                <h2 style="margin-top:0;">Sigue explorando</h2>
+                <div class="fila-botones">
+                    <a class="btn" href="Matricula.html">Matrícula 2027</a>
+                    <a class="btn btn-claro" href="Actividades.html">Actividades</a>
+                    <a class="btn btn-claro" href="GuiaFamilias.html">Guía para familias</a>
+                    <a class="btn btn-claro" href="Contacto.html">Contacto</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- VENTANA FLOTANTE -->
+    <div class="modal-fondo" id="modalFondo" aria-hidden="true">
+        <div class="modal-ventana" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+            <button class="modal-cerrar" id="modalCerrar" type="button" aria-label="Cerrar ventana">×</button>
+            <h3 id="modalTitulo"></h3>
+            <div id="modalCuerpo"></div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina">
+        <div class="pie-contenedor">
+            <div class="pie-columna">
+                <h4>I.E. N.° 40157 Jorge Luis Borges</h4>
+                <p>Ofrecemos educación primaria pública de calidad, formando niños con virtudes, valores y excelencia académica en el distrito de Miraflores.</p>
+                <p>📍 Calle Arturo Villegas 115, Miraflores - Arequipa</p>
+            </div>
+            <div class="pie-columna">
+                <h4>Visítanos en nuestras redes</h4>
+                <ul class="pie-enlaces">
+                    <li><a href="https://web.facebook.com/p/IE-40157-Jorge-Luis-Borges-100063559614949/" target="_blank">🌐 <strong>Facebook:</strong> I.E. 40157 Jorge Luis Borges</a></li>
+                    <li><a href="mailto:contacto@jorgeluisborges.edu.pe">✉️ <strong>Correo:</strong> contacto@jorgeluisborges.edu.pe</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pie-derechos">
+            <p>© I.E. N.° 40157 Jorge Luis Borges - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="comun.js"></script>
+    <script src="niveles.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>

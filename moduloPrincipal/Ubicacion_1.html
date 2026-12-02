@@ -1,0 +1,934 @@
+
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Ubicación | I.E. 40157 Jorge Luis Borges</title>
+
+        <style>
+             /*  1. ESTILOS GLOBALES Y RESET BÁSICO */
+            * {
+                box-sizing: border-box; /* Incluye padding y bordes en el ancho total */
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+                color: #1f2933;
+                background-color: #f8fafc; /* Fondo general suave */
+                line-height: 1.6;
+            }
+
+            a {
+                color: #0b5e9b;
+                text-decoration: none;
+            }
+
+
+            /* 2. BARRA SUPERIOR INSTITUCIONAL */
+            .topbar {
+                background-color: #073969; /* Azul oscuro institucional */
+                color: white;
+                padding: 10px 5%;
+                font-size: 0.85rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            /* 3. MENÚ DE NAVEGACIÓN STICKY Y ENLACES */
+            .site {
+                position: sticky; /* Mantiene la barra fija arriba al hacer scroll */
+                top: 0;
+                z-index: 1000;
+                background-color: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            }
+
+            .main-nav {
+                width: 90%;
+                max-width: 1180px;
+                margin: 0 auto;
+                padding: 12px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                color: #073969;
+                gap: 12px;
+            }
+
+            .brand-mark {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #073969;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .brand img {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .name {
+                font-size: 0.95rem;
+                font-weight: 800;
+            }
+
+            .sub {
+                color: #4b6375;
+                font-size: 0.8rem;
+                margin-top: 3px;
+            }
+
+            .nav-links {
+                display: flex;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                gap: 20px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .nav-links a {
+                color: #293946;
+                font-size: 0.88rem;
+                font-weight: 650;
+                text-decoration: none;
+                padding-bottom: 6px;
+                position: relative;
+                transition: color 0.3s ease;
+            }
+
+            .nav-links a:hover, .nav-links a.active {
+                color: #0b5e9b;
+            }
+
+            /* Línea deslizante amarilla en el menú al pasar el cursor */
+            .nav-links a::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 0;
+                height: 3px;
+                background-color: #f2bd2e; /* Amarillo institucional */
+                transition: width 0.3s ease;
+            }
+
+            .nav-links a:hover::after, .nav-links a.active::after {
+                width: 100%;
+            }
+            /* COLORES DE LA PAGINA */
+            :root {
+                --azul: #073969;
+                --azul-claro: #0b75bc;
+                --amarillo: #f2bd2e;
+                --fondo: #f5f7fa;
+                --blanco: #ffffff;
+                --texto: #243746;
+                --gris: #536575;
+                --borde: #dce5ef;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                background: var(--fondo);
+                color: var(--texto);
+                font-family: Arial, Helvetica, sans-serif;
+                line-height: 1.55;
+                font-size: 16px;
+            }
+
+            h1, h2, h3 {
+                color: var(--azul);
+                margin: 0 0 15px;
+            }
+
+            img, iframe {
+                max-width: 100%;
+            }
+
+            /* BARRA SUPERIOR */
+            .topbar {
+                background: var(--azul);
+                color: white;
+                padding: 8px 5%;
+                font-size: 13px;
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+            
+            /* =========================================
+               MENU HAMBURGUESA RESPONSIVE
+            ========================================= */
+
+            /* Botón oculto en computadora */
+            .menu-movil {
+                display: none;
+                background-color: #073969;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                padding: 10px 16px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            /* Tablets y celulares */
+            @media (max-width: 900px) {
+
+                .main-nav {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+
+                .menu-movil {
+                    display: block;
+                }
+
+                /* Ocultar menú inicialmente */
+                .nav-links {
+                    display: none;
+                    flex-direction: column;
+                    width: 100%;
+                    gap: 0;
+                    margin-top: 12px;
+                    padding: 0;
+                    background-color: white;
+                    border-top: 1px solid #dce5ef;
+                }
+
+                /* Mostrar menú al presionar el botón */
+                .nav-links.mostrar {
+                    display: flex;
+                }
+
+                .nav-links li {
+                    width: 100%;
+                    list-style: none;
+                }
+
+                .nav-links a {
+                    display: block;
+                    padding: 14px;
+                    text-align: center;
+                    border-bottom: 1px solid #dce5ef;
+                }
+
+                .nav-links a:hover {
+                    background-color: #e5f1fc;
+                }
+
+            }
+
+
+            /* MARQUESINA */
+            .marquesina {
+                background: white;
+                color: var(--azul);
+                border-bottom: 1px solid var(--borde);
+                padding: 8px;
+                font-size: 14px;
+            }
+
+            /* TITULO DE UBICACION */
+            .page-head {
+                max-width: 1180px;
+                margin: 35px auto 0;
+                padding: 25px;
+                border-left: 6px solid var(--azul-claro);
+            }
+
+            .eyebrow {
+                color: var(--azul-claro);
+                font-weight: bold;
+            }
+
+            .page-head h1 {
+                font-size: 34px;
+            }
+
+            .lead {
+                color: var(--gris);
+                max-width: 700px;
+            }
+
+            /* CONTENEDOR PRINCIPAL */
+            .contenedor {
+                max-width: 1180px;
+                margin: auto;
+                padding: 25px 20px 50px;
+            }
+
+            /* GALERIA DE FOTOGRAFIAS */
+            .galeria {
+                display: flex;
+                gap: 25px;
+                justify-content: center;
+                margin-bottom: 35px;
+            }
+
+            .bloque-imagen {
+                width: 50%;
+                background: white;
+                padding: 15px;
+                border: 1px solid var(--borde);
+                border-radius: 10px;
+                text-align: center;
+                transition: transform 0.3s;
+            }
+
+            .bloque-imagen:hover {
+                transform: translateY(-5px);
+            }
+
+            .bloque-imagen h2 {
+                font-size: 22px;
+            }
+
+            .bloque-imagen img {
+                width: 100%;
+                height: 280px;
+                object-fit: cover;
+                border-radius: 8px;
+            }
+
+            /* TABLA Y MAPA CON FLEXBOX */
+            .dos-columnas {
+                display: flex;
+                gap: 25px;
+                align-items: stretch;
+            }
+
+            .tarjeta {
+                flex: 1;
+                min-width: 0;
+                background: white;
+                padding: 25px;
+                border: 1px solid var(--borde);
+                border-top: 4px solid var(--amarillo);
+                border-radius: 10px;
+            }
+
+            /* ESTILOS DE LA TABLA */
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            caption {
+                color: var(--azul);
+                font-size: 22px;
+                font-weight: bold;
+                text-align: left;
+                padding-bottom: 15px;
+            }
+
+            th, td {
+                padding: 12px;
+                border: 1px solid var(--borde);
+                text-align: left;
+                font-size: 14px;
+            }
+
+            th {
+                background: #e5f1fc;
+                color: var(--azul);
+            }
+
+            /* MAPA */
+            .mapa h2 {
+                font-size: 22px;
+            }
+
+            .mapa iframe {
+                width: 100%;
+                height: 320px;
+                border: 0;
+                border-radius: 8px;
+            }
+
+            /* ANUNCIO LATERAL */
+            .anuncio {
+                position: fixed;
+                top: 260px;
+                width: 130px;
+                background: white;
+                padding: 10px;
+                text-align: center;
+                border-radius: 8px;
+                border: 1px solid var(--borde);
+                box-shadow: 0 4px 12px #00000018;
+                z-index: 10;
+            }
+
+            .anuncio img {
+                width: 100%;
+                height: 90px;
+                object-fit: cover;
+                border-radius: 6px;
+            }
+
+            .anuncio a {
+                display: block;
+                margin-top: 8px;
+                color: var(--azul-claro);
+                font-size: 12px;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .anuncio-derecha {
+                right: 15px;
+            }
+
+            /* PIE DE PAGINA */
+            .pie-pagina {
+                background: var(--azul);
+                color: white;
+                padding: 50px 20px 20px;
+                margin-top: 40px;
+            }
+
+            .pie-contenedor {
+                max-width: 1180px;
+                margin: auto;
+                display: flex;
+                justify-content: space-between;
+                gap: 35px;
+            }
+
+            .pie-columna {
+                flex: 1;
+            }
+
+            .pie-columna h4 {
+                color: var(--amarillo);
+                font-size: 20px;
+                margin-top: 0;
+            }
+
+            .pie-columna p {
+                font-size: 14px;
+                color: #e2e8f0;
+            }
+
+            .pie-enlaces {
+                list-style: none;
+                padding: 0;
+            }
+
+            .pie-enlaces li {
+                margin-bottom: 12px;
+            }
+
+            .pie-enlaces a {
+                color: white;
+                text-decoration: none;
+                font-size: 14px;
+                transition: color 0.3s;
+            }
+
+            .pie-enlaces a:hover {
+                color: var(--amarillo);
+            }
+
+            .pie-derechos {
+                text-align: center;
+                border-top: 1px solid #ffffff30;
+                max-width: 1180px;
+                margin: 35px auto 0;
+                padding-top: 15px;
+                font-size: 12px;
+                color: #cbd5e1;
+            }
+
+            /* DISEÑO RESPONSIVO */
+            @media (max-width: 1100px) {
+                .anuncio {
+                    position: static;
+                    width: min(300px, 90%);
+                    margin: 20px auto;
+                }
+
+                .main {
+                    justify-content: center;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .galeria {
+                    flex-direction: column;
+                }
+
+                .bloque-imagen {
+                    width: 100%;
+                }
+
+                .dos-columnas {
+                    flex-direction: column;
+                }
+
+                .pie-contenedor {
+                    flex-direction: column;
+                }
+
+                .nav-links {
+                    justify-content: center;
+                }
+
+                .page-head h1 {
+                    font-size: 27px;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .bloque-imagen,
+                .nav-links a,
+                .pie-enlaces a {
+                    transition: none;
+                }
+            }
+            
+        /* ==========================================
+           1. MENU DESPLEGABLE NOSOTROS
+        ========================================== */
+
+        /* Posicion del elemento Nosotros */
+        .nav-nosotros {
+            position: relative;
+            list-style: none;
+        }
+
+        /* Boton principal Nosotros */
+        .btn-nosotros {
+            background: transparent;
+            border: none;
+            color: #293946;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.88rem;
+            font-weight: 650;
+            cursor: pointer;
+            padding: 0 0 6px;
+        }
+
+        /* Cambio de color al pasar el mouse */
+        .btn-nosotros:hover {
+            color: #0b5e9b;
+        }
+
+        /* Lista de las cinco paginas */
+        .submenu-nosotros {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background-color: white;
+            padding: 8px 0;
+            margin: 0;
+            list-style: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            z-index: 2000;
+        }
+
+        /* Mostrar las paginas cuando se presione Nosotros */
+        .submenu-nosotros.abierto {
+            display: block;
+        }
+
+        /* Enlaces del submenu */
+        .submenu-nosotros li {
+            width: 100%;
+        }
+
+        .submenu-nosotros li a {
+            display: block;
+            padding: 12px 16px;
+            color: #293946;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        /* Efecto al pasar el cursor */
+        .submenu-nosotros li a:hover {
+            background-color: #e5f1fc;
+            color: #0b5e9b;
+        }
+
+        /* ==========================================
+           2. ADAPTACION PARA CELULARES Y TABLETS
+        ========================================== */
+
+        @media (max-width: 900px) {
+
+            /* Nosotros ocupa todo el ancho disponible */
+            .nav-nosotros {
+                width: 100%;
+            }
+
+            /* Boton Nosotros dentro del menu movil */
+            .btn-nosotros {
+                display: block;
+                width: 100%;
+                padding: 14px;
+                text-align: center;
+                border-bottom: 1px solid #dce5ef;
+            }
+
+            /* Submenu dentro del menu hamburguesa */
+            .submenu-nosotros {
+                position: static;
+                width: 100%;
+                min-width: 0;
+                padding: 0;
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                background-color: #f5f7fa;
+            }
+
+            /* Enlaces de las cinco paginas */
+            .submenu-nosotros li a {
+                text-align: center;
+                padding: 12px;
+            }
+
+        }
+
+        </style>
+    <link rel="stylesheet" href="menu.css">
+    </head>
+
+    <body>
+
+        <!-- BARRA SUPERIOR -->
+        <div class="topbar">
+            <span>
+                I.E. N° 40157 "Jorge Luis Borges" · Miraflores, Arequipa
+            </span>
+            <span>UGEL Arequipa Sur</span>
+        </div>
+
+        <!-- MENU DE NAVEGACION -->
+        <header class="site">
+            <nav class="main-nav">
+
+                <!-- LOGO DE LA INSTITUCION -->
+                <a href="Inicio.html" class="brand">
+                    <img src="../img/JLB.jpg"
+                         alt="Escudo del colegio">
+
+                    <span class="brand-text">
+                        <span class="name">
+                            I.E. N.° 40157 <br>Jorge Luis Borges
+                        </span>
+                    </span>
+                </a>
+
+                <!-- BOTON MENU HAMBURGUESA PARA CELULARES -->
+                <button id="menuMovil"
+                        class="menu-movil"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="enlacesMenu">
+                    ☰ Menú
+                </button>
+
+                <!-- ENLACES DE NAVEGACION -->
+                <ul class="nav-links" id="enlacesMenu">
+
+                    <li>
+                        <a href="Inicio.html">Inicio</a>
+                    </li>
+
+                    <!-- GRUPO NOSOTROS -->
+                    <li class="nav-nosotros">
+
+                        <button id="btnNosotros"
+                                class="btn-nosotros"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="submenuNosotros">
+                            Nosotros ▾
+                        </button>
+
+                        <ul class="submenu-nosotros" id="submenuNosotros">
+
+                            <li><a href="QuienesSomos.html">Quiénes somos</a></li>
+
+                            <li><a href="Ubicacion_1.html" class="active">Ubicación</a></li>
+
+                            <li><a href="Contacto.html">Contacto</a></li>
+
+                            <li><a href="convivencia.html">Política y Valores</a></li>
+
+                            <li><a href="GuiaFamilias.html">Guía para familias</a></li>
+
+                        </ul>
+
+                    </li>
+
+                    <li><a href="Logros.html">Logros</a></li>
+
+                    <li><a href="Actividades.html">Actividades</a></li>
+
+                    <li><a href="Articulo.html">Blog</a></li>
+                    
+                    <li><a href="RecursosEducativos.html">Recursos Educativos</a></li>
+                    
+                    <li><a href="AgendaEscolar.html">Agenda Escolar</a></li>
+               <li><a href="Pastoral.html">Pastoral</a></li>
+                    <li><a href="Niveles.html">Niveles</a></li>
+                    <li><a href="Matricula.html">Matrícula</a></li>
+                </ul>
+
+            </nav>
+        </header>
+
+
+        <!-- MARQUESINA -->
+    <marquee class="marquesina"
+             behavior="scroll"
+             direction="left"
+             scrollamount="6">
+
+        ¡Bienvenidos a la I.E. 40157 Jorge Luis Borges!
+        Estamos ubicados en la Calle Arturo Villegas 115,
+        Miraflores - Arequipa.
+
+    </marquee>
+
+    <!-- ANUNCIO DE FACEBOOK -->
+    <aside class="anuncio anuncio-derecha">
+
+        <img src="../img/colegio4.jpg"
+             alt="Facebook del colegio">
+
+        <a href="https://web.facebook.com/p/IE-40157-Jorge-Luis-Borges-100063559614949/"
+           target="_blank" rel="noopener noreferrer">
+            Visita nuestro Facebook ↗
+        </a>
+
+    </aside>
+
+    <!-- TITULO DE LA PAGINA -->
+    <div class="page-head">
+
+        <p class="eyebrow">
+            Localización e instalaciones
+        </p>
+
+        <h1>¿Dónde nos encontramos?</h1>
+
+        <p class="lead">
+            Conoce la ubicación exacta de nuestra
+            infraestructura, mapas de acceso e información
+            detallada de nuestro local escolar en Arequipa.
+        </p>
+
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor">
+
+        <!-- GALERIA -->
+        <section class="galeria">
+
+            <article class="bloque-imagen">
+
+                <h2>Nuestra Institución</h2>
+
+                <img src="../img/colegio3.jpg"
+                     alt="Estudiantes de la I.E. 40157 Jorge Luis Borges">
+
+            </article>
+
+            <article class="bloque-imagen">
+
+                <h2>Infraestructura Escolar</h2>
+
+                <img src="../img/colegio2.jpg"
+                     alt="Patio de la I.E. 40157 Jorge Luis Borges">
+
+            </article>
+
+        </section>
+
+        <!-- INFORMACION Y MAPA -->
+        <section class="dos-columnas">
+
+            <!-- TABLA -->
+            <article class="tarjeta">
+
+                <table>
+
+                    <caption>
+                        Ubicación de la institución
+                    </caption>
+
+                    <thead>
+                        <tr>
+                            <th>Dato</th>
+                            <th>Información</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><strong>Institución</strong></td>
+                            <td>I.E. 40157 Jorge Luis Borges</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Dirección</strong></td>
+                            <td>Calle Arturo Villegas 115</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Distrito</strong></td>
+                            <td>Miraflores</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Provincia</strong></td>
+                            <td>Arequipa</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Nivel</strong></td>
+                            <td>Primaria</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Turno</strong></td>
+                            <td>Mañana</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </article>
+
+            <!-- MAPA -->
+            <article class="tarjeta mapa">
+
+                <h2>Mapa de localización</h2>
+
+                <iframe
+                    src="https://www.google.com/maps?q=Calle+Arturo+Villegas+115,+Miraflores,+Arequipa&output=embed"
+                    loading="lazy"
+                    title="Mapa de la I.E. 40157 Jorge Luis Borges">
+                </iframe>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="pie-pagina">
+
+        <div class="pie-contenedor">
+
+            <div class="pie-columna">
+
+                <h4>I.E. N.° 40157 Jorge Luis Borges</h4>
+
+                <p>
+                    Ofrecemos educación primaria pública
+                    de calidad, formando niños con virtudes,
+                    valores y excelencia académica en el
+                    distrito de Miraflores.
+                </p>
+
+                <p>
+                    📍 Calle Arturo Villegas 115,
+                    Miraflores - Arequipa
+                </p>
+
+            </div>
+
+            <div class="pie-columna">
+
+                <h4>Visítanos en nuestras redes</h4>
+
+                <p>
+                    Para más información o consultas directas,
+                    contáctanos a través de nuestros canales:
+                </p>
+
+                <ul class="pie-enlaces">
+
+                    <li>
+                        <a href="https://web.facebook.com/p/IE-40157-Jorge-Luis-Borges-100063559614949/"
+                           target="_blank" rel="noopener noreferrer">
+                            Facebook: I.E. 40157 Jorge Luis Borges
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.instagram.com"
+                           target="_blank" rel="noopener noreferrer">
+                            Instagram: @ie_jorgeluisborges
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="mailto:contacto@jorgeluisborges.edu.pe">
+                            Correo: contacto@jorgeluisborges.edu.pe
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="pie-derechos">
+            <p>
+                © I.E. N.° 40157 Jorge Luis Borges -
+                Todos los derechos reservados.
+            </p>
+        </div>
+
+    </footer>
+    <script src="menu.js" defer></script>
+</body>
+</html>

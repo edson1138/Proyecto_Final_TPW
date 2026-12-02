@@ -1,0 +1,929 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
+*/
+
+/*  1. ESTILOS GLOBALES Y RESET BÁSICO */
+            * {
+                box-sizing: border-box; /* Incluye padding y bordes en el ancho total */
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+                color: #1f2933;
+                background-color: #f8fafc; /* Fondo general suave */
+                line-height: 1.6;
+            }
+
+            a {
+                color: #0b5e9b;
+                text-decoration: none;
+            }
+
+
+            /* 2. BARRA SUPERIOR INSTITUCIONAL */
+            .topbar {
+                background-color: #073969; /* Azul oscuro institucional */
+                color: white;
+                padding: 10px 5%;
+                font-size: 0.85rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            /* 3. MENÚ DE NAVEGACIÓN STICKY Y ENLACES */
+            .site {
+                position: sticky; /* Mantiene la barra fija arriba al hacer scroll */
+                top: 0;
+                z-index: 1000;
+                background-color: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            }
+
+            .main-nav {
+                width: 90%;
+                max-width: 1180px;
+                margin: 0 auto;
+                padding: 12px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                color: #073969;
+                gap: 12px;
+            }
+
+            .brand-mark {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #073969;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .brand img {
+                width: 55px;
+                height: 55px;
+                object-fit: contain;
+            }
+
+            .name {
+                font-size: 0.95rem;
+                font-weight: 800;
+            }
+
+            .sub {
+                color: #4b6375;
+                font-size: 0.8rem;
+                margin-top: 3px;
+            }
+
+            .nav-links {
+                display: flex;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                gap: 20px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .nav-links a {
+                color: #293946;
+                font-size: 0.88rem;
+                font-weight: 650;
+                text-decoration: none;
+                padding-bottom: 6px;
+                position: relative;
+                transition: color 0.3s ease;
+            }
+
+            .nav-links a:hover, .nav-links a.active {
+                color: #0b5e9b;
+            }
+
+            /* Línea deslizante amarilla en el menú al pasar el cursor */
+            .nav-links a::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 0;
+                height: 3px;
+                background-color: #f2bd2e; /* Amarillo institucional */
+                transition: width 0.3s ease;
+            }
+
+            .nav-links a:hover::after, .nav-links a.active::after {
+                width: 100%;
+            }
+            
+             /* =========================================
+               MENU HAMBURGUESA RESPONSIVE
+            ========================================= */
+
+            /* Botón oculto en computadora */
+            .menu-movil {
+                display: none;
+                background-color: #073969;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                padding: 10px 16px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            /* Tablets y celulares */
+            @media (max-width: 900px) {
+
+                .main-nav {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+
+                .menu-movil {
+                    display: block;
+                }
+
+                /* Ocultar menú inicialmente */
+                .nav-links {
+                    display: none;
+                    flex-direction: column;
+                    width: 100%;
+                    gap: 0;
+                    margin-top: 12px;
+                    padding: 0;
+                    background-color: white;
+                    border-top: 1px solid #dce5ef;
+                }
+
+                /* Mostrar menú al presionar el botón */
+                .nav-links.mostrar {
+                    display: flex;
+                }
+
+                .nav-links li {
+                    width: 100%;
+                    list-style: none;
+                }
+
+                .nav-links a {
+                    display: block;
+                    padding: 14px;
+                    text-align: center;
+                    border-bottom: 1px solid #dce5ef;
+                }
+
+                .nav-links a:hover {
+                    background-color: #e5f1fc;
+                }
+
+            }
+/* ==========================================
+   MENU DESPLEGABLE NOSOTROS
+========================================== */
+
+/* Contenedor principal */
+.nav-nosotros {
+    position: relative;
+    list-style: none;
+}
+
+/* Botón Nosotros */
+.btn-nosotros {
+    background: transparent;
+    border: none;
+    color: #293946;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 0 0 6px;
+}
+
+.btn-nosotros:hover {
+    color: #0b5e9b;
+}
+
+/* Submenú cerrado */
+.nav-nosotros .submenu-nosotros {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background-color: white;
+    padding: 8px 0;
+    margin: 0;
+    list-style: none;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    z-index: 99999;
+}
+
+/* Submenú abierto */
+.nav-nosotros .submenu-nosotros.abierto {
+    display: block !important;
+}
+
+/* Enlaces del submenú */
+.nav-nosotros .submenu-nosotros li a {
+    display: block;
+    padding: 12px 16px;
+    color: #293946;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-nosotros .submenu-nosotros li a:hover {
+    background-color: #e5f1fc;
+    color: #0b5e9b;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 900px) {
+
+    .nav-nosotros {
+        width: 100%;
+    }
+
+    .btn-nosotros {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        text-align: center;
+        border-bottom: 1px solid #dce5ef;
+    }
+
+    .nav-nosotros .submenu-nosotros {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        background-color: #f5f7fa;
+    }
+
+    .nav-nosotros .submenu-nosotros.abierto {
+        display: block !important;
+    }
+
+    .nav-nosotros .submenu-nosotros li a {
+        text-align: center;
+        padding: 12px;
+    }
+}
+            
+/* ESTILOS GENERALES */
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* Acomoda el contenido que está dentro del menú */
+.main {
+    width: min(1180px, 92%); /* La página no se expandirá a más de 1180 píxeles de ancho */
+    min-height: 82px; /* La barra del menú tendrá una altura mínima de 82 píxeles */
+    margin: 0 auto; /* Centra el contenedor horizontalmente en la pantalla */
+    display: flex; /* Coloca el logo a la izquierda y los botones del menú a la derecha */
+    align-items: center; /* Centra verticalmente el logo y los textos */
+    justify-content: space-between; /* Separa los componentes a los extremos */
+    gap: 25px; /* Espacio entre el logo y la lista de navegación */
+}
+
+
+
+.name {
+    font-size: 0.96rem;
+    font-weight: 800;
+}
+
+.sub {
+    margin-top: 3px;
+    color: #4b6375;
+    font-size: 0.8rem;
+}
+
+
+/* PORTADA PRINCIPAL*/
+
+.portada-colegio {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 550px;
+    overflow: hidden;
+}
+
+.imagen-colegio {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    animation: zoom-colegio 8s ease-in-out infinite alternate;
+}
+
+@keyframes zoom-colegio {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+.capa-oscura {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(2, 25, 55, 0.80), rgba(2, 25, 55, 0.35), rgba(2, 25, 55, 0.08));
+}
+
+.texto-portada {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    width: min(700px, 84%);
+    color: white;
+    transform: translateY(-50%);
+}
+
+.texto-portada p {
+    margin: 0 0 14px;
+    color: #f5c443;
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.texto-portada h1 {
+    margin: 0 0 18px;
+    font-size: clamp(2.2rem, 6vw, 5.5rem);
+    line-height: 1.05;
+}
+
+/* =========================================
+   SECCIONES GENERALES
+   ========================================= */
+
+.separador-espacio {
+    padding: 60px 0 20px 0;
+}
+
+.contenedor-bloque {
+    width: min(1180px, 90%);
+    margin: 0 auto;
+}
+
+.titulo-seccion {
+    color: #073969;
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   SECCIÓN DE ACTIVIDADES CON FLEXBOX
+   ========================================= */
+
+.actividad-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.actividad-col-img {
+    flex: 1;
+    width: 100%;
+}
+
+.actividad-col-img img {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.5s ease;
+}
+
+.actividad-col-img img:hover {
+    transform: scale(1.03);
+}
+
+.actividad-col-texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.item-propuesta {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.item-propuesta h3 {
+    margin: 0 0 6px 0;
+    color: #073969;
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   SECCIÓN DE ARTÍCULO CIENTÍFICO
+   ========================================= */
+
+.articulo-tarjeta {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.articulo-tarjeta h2 {
+    color: #073969;
+    margin-top: 0;
+}
+
+.articulo-tarjeta p {
+    line-height: 1.7;
+    color: #334155;
+}
+
+.datos-articulo {
+    background-color: #eef6ff;
+    border-left: 6px solid #073969;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
+
+.boton-articulo {
+    display: inline-block;
+    background-color: #073969;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.boton-articulo:hover {
+    background-color: #f2bd2e;
+    color: #073969;
+    transform: translateY(-3px);
+}
+
+/* VIDEOS*/
+
+.seccion-video {
+    margin-top: 70px;
+    text-align: center;
+}
+
+.video-wrapper {
+    max-width: 850px;
+    margin: 0 auto 35px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    background-color: #000;
+}
+
+.video-wrapper video {
+    width: 100%;
+    display: block;
+}
+
+/* PIE DE PÁGINA*/
+
+.pie-pagina {
+    background-color: #073969;
+    color: white;
+    padding: 50px 0 20px 0;
+    margin-top: 80px;
+}
+
+.pie-contenedor {
+    width: min(1180px, 90%);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.pie-columna {
+    flex: 1;
+}
+
+.pie-columna h4 {
+    color: #f2bd2e;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.pie-columna p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    margin: 6px 0;
+}
+
+.pie-enlaces {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pie-enlaces li {
+    margin-bottom: 12px;
+}
+
+.pie-enlaces a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.pie-derechos {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    margin-top: 30px;
+}
+
+.pie-derechos p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+/* =========================================
+   BANNER PRINCIPAL
+   ========================================= */
+
+.banner-principal {
+    width: 100%;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background-image:
+        linear-gradient(rgba(7, 57, 105, 0.80), rgba(7, 57, 105, 0.80)),
+        url("../img/colegio.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.banner-contenido {
+    width: min(800px, 90%);
+}
+
+.banner-etiqueta {
+    margin: 0 0 12px 0;
+    color: #f2bd2e;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.banner-titulo {
+    margin: 0 0 15px 0;
+    font-size: clamp(1.7rem, 4vw, 3rem);
+    line-height: 1.2;
+}
+
+.banner-texto {
+    margin: 0 0 25px 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+.banner-boton {
+    display: inline-block;
+    background-color: #f2bd2e;
+    color: #073969;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.banner-boton:hover {
+    background-color: white;
+    transform: translateY(-3px);
+}
+/*  DISEÑO RESPONSIVO*/
+
+/* tablets y pantallas medianas */
+@media (min-width: 768px) {
+    .actividad-flex {
+        flex-direction: row;
+    }
+
+    .pie-contenedor {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+}
+
+/* celulares */
+@media (max-width: 700px) {
+    .topbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .nav-links a {
+        padding: 12px 8px;
+    }
+
+    .portada-colegio {
+        height: 70vh;
+        min-height: 450px;
+    }
+
+    .texto-portada {
+        left: 6%;
+        width: 88%;
+    }
+
+    .actividad-flex,
+    .articulo-tarjeta {
+        padding: 25px;
+    }
+    .banner-principal {
+        min-height: 260px;
+        padding: 40px 15px;
+    }
+
+    .banner-titulo {
+        font-size: 1.6rem;
+    }
+
+    .banner-texto {
+        font-size: 0.95rem;
+    }
+
+    .banner-boton {
+        padding: 13px 22px;
+        font-size: 0.95rem;
+    }
+}
+
+/* =========================================
+   VENTANA EMERGENTE INSTITUCIONAL
+========================================= */
+
+/* Fondo oscuro que cubre toda la página */
+.modal-fondo {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.60);
+
+    /* Centrar la ventana */
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px 24px 24px;
+    box-sizing: border-box;
+
+    /* Si la ventana es más alta que la pestaña, se desplaza dentro del fondo */
+    overflow-y: auto;
+}
+
+/* Contenedor principal del aviso */
+.modal-contenido {
+    position: relative;
+    background-color: #ffffff;
+
+    width: 100%;
+    max-width: 650px;
+    margin: auto; /* centra sin cortar el título cuando hay poco alto */
+
+    padding: 30px;
+    box-sizing: border-box;
+    border: 2px solid #1769aa;
+    border-radius: 5px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.35);
+
+    animation: aparecerModal 0.4s ease;
+}
+
+/* Animación de entrada */
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botón X para cerrar */
+.modal-cerrar {
+    position: absolute;
+    top: -18px;
+    right: -18px;
+
+    width: 38px;
+    height: 38px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    background-color: #111111;
+    color: white;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* Efecto al pasar el mouse */
+.modal-cerrar:hover {
+    background-color: #b22222;
+}
+
+/* Título */
+.modal-titulo {
+    text-align: center;
+    font-size: 25px;
+    color: #222222;
+
+    margin-bottom: 20px;
+}
+
+/* Logo institucional */
+.modal-logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-logo img {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+}
+
+/* Texto del aviso */
+.modal-texto {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333333;
+    text-align: justify;
+}
+
+.modal-texto p {
+    margin-bottom: 12px;
+}
+
+/* Pie del modal */
+.modal-pie {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Botón Entendido */
+.modal-boton {
+    background-color: #1769aa;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    padding: 12px 30px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.modal-boton:hover {
+    background-color: #104b7b;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+
+    .modal-fondo {
+        padding: 28px 14px 14px;
+    }
+
+    .modal-contenido {
+        padding: 22px 18px;
+    }
+
+    .modal-cerrar {
+        top: -14px;
+        right: -6px;
+    }
+
+    .modal-titulo {
+        font-size: 20px;
+    }
+
+    .modal-texto {
+        font-size: 14px;
+    }
+
+    .modal-logo img {
+        width: 100px;
+        height: 100px;
+    }
+
+}
+
+/* Pestañas o pantallas con poco alto */
+@media (max-height: 700px) {
+
+    .modal-titulo {
+        font-size: 20px;
+        margin: 0 0 12px;
+    }
+
+    .modal-logo {
+        margin-bottom: 12px;
+    }
+
+    .modal-logo img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .modal-texto {
+        font-size: 14px;
+    }
+
+    .modal-pie {
+        margin-top: 12px;
+    }
+}

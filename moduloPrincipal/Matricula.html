@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solicitud de matrícula 2027 de la I.E. N.° 40157 Jorge Luis Borges: requisitos, vacantes y formulario.">
+    <meta name="keywords" content="matrícula 2027, vacantes, requisitos, primaria, Jorge Luis Borges, Arequipa">
+    <meta name="author" content="I.E. N.° 40157 Jorge Luis Borges">
+    <title>Matrícula 2027 - I.E. N.° 40157 Jorge Luis Borges</title>
+
+    <link rel="stylesheet" href="estilosInicio.css">
+    <link rel="stylesheet" href="estilosAvance3.css">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+        <span>I.E. N.° 40157 “Jorge Luis Borges” · Miraflores, Arequipa</span>
+        <span>UGEL Arequipa Sur</span>
+    </div>
+
+    <!-- MENÚ DE NAVEGACIÓN RESPONSIVO -->
+    <header class="site">
+
+        <nav class="main-nav">
+
+            <a href="Inicio.html" class="brand">
+                <img src="../img/JLB.jpg" alt="Escudo del colegio">
+
+                <span class="name">
+                    I.E. N.° 40157<br>
+                    Jorge Luis Borges
+                </span>
+            </a>
+
+            <button id="menuMovil"
+                    class="menu-movil"
+                    type="button"
+                    aria-expanded="false">
+                ☰ Menú
+            </button>
+
+            <ul class="nav-links" id="enlacesMenu">
+
+                <li>
+                    <a href="Inicio.html">Inicio</a>
+                </li>
+
+                <li class="nav-nosotros">
+
+                    <button id="btnNosotros"
+                            class="btn-nosotros"
+                            type="button"
+                            aria-expanded="false">
+                        Nosotros ▾
+                    </button>
+
+                    <ul class="submenu-nosotros" id="submenuNosotros">
+                        <li><a href="QuienesSomos.html">Quiénes somos</a></li>
+                        <li><a href="Ubicacion_1.html">Ubicación</a></li>
+                        <li><a href="Contacto.html">Contacto</a></li>
+                        <li><a href="convivencia.html">Política y Valores</a></li>
+                        <li><a href="GuiaFamilias.html">Guía para familias</a></li>
+                    </ul>
+
+                </li>
+
+                <li><a href="Logros.html">Logros</a></li>
+                <li><a href="Actividades.html">Actividades</a></li>
+                <li><a href="Articulo.html">Blog</a></li>
+                <li><a href="RecursosEducativos.html">Recursos Educativos</a></li>
+                <li><a href="AgendaEscolar.html">Agenda Escolar</a></li>
+                <li><a href="Pastoral.html">Pastoral</a></li>
+                    <li><a href="Niveles.html">Niveles</a></li>
+                    <li><a href="Matricula.html" class="active">Matrícula</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- BANNER -->
+    <section class="banner-principal">
+        <div class="banner-contenido">
+            <p class="banner-etiqueta">Matrícula</p>
+            <h1 class="banner-titulo">Solicita una vacante para tu hijo(a)</h1>
+            <p class="banner-texto">Revisa los requisitos, consulta las vacantes y completa el formulario.</p>
+            <a class="banner-boton" href="#formulario">Ir al formulario</a>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- REQUISITOS Y VACANTES -->
+        <section class="sec">
+            <h2>Antes de empezar</h2>
+            <p class="intro">Marca los documentos que ya tienes listos y consulta las vacantes por grado.</p>
+
+            <div class="dos-col">
+                <div class="panel">
+                    <h3 style="margin-top:0;color:#073969;">Requisitos</h3>
+                    <ul class="lista-req" id="listaRequisitos"></ul>
+                    <div class="barra" aria-hidden="true"><div class="barra-relleno" id="barraRelleno"></div></div>
+                    <p id="textoProgreso" style="margin:8px 0 0 0;font-weight:bold;color:#073969;"></p>
+                    <p class="nota-pie">Los requisitos son referenciales; confirma la lista final con la secretaría de la institución.</p>
+                </div>
+
+                <div class="panel">
+                    <h3 style="margin-top:0;color:#073969;">Vacantes disponibles</h3>
+                    <div class="tabla-scroll">
+                        <table class="tabla" id="tablaVacantes">
+                            <thead>
+                                <tr><th>Grado</th><th class="centro">Secciones</th><th class="centro">Vacantes</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="fila-botones">
+                        <select id="gradoConsulta" aria-label="Grado a consultar">
+                            <option value="">Elige un grado</option>
+                        </select>
+                        <button class="btn btn-claro" type="button" id="btnConsultar">Consultar un grado</button>
+                    </div>
+                    <p id="mensajeConsulta" role="status"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMULARIO -->
+        <section class="sec" id="formulario">
+            <h2>Formulario de matrícula</h2>
+            <p class="intro">Los campos se validan con JavaScript antes de enviar la solicitud.</p>
+
+            <form class="panel" id="formMatricula" novalidate>
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="apoderado">Nombre del padre, madre o apoderado</label>
+                        <input type="text" id="apoderado" placeholder="Nombres y apellidos">
+                        <span class="msg"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="dni">DNI del apoderado</label>
+                        <input type="text" id="dni" inputmode="numeric" maxlength="8" placeholder="8 dígitos">
+                        <span class="msg"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="parentesco">Parentesco</label>
+                        <select id="parentesco">
+                            <option value="">Selecciona…</option>
+                            <option value="Padre">Padre</option>
+                            <option value="Madre">Madre</option>
+                            <option value="Apoderado">Apoderado(a)</option>
+                        </select>
+                        <span class="msg"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Celular</label>
+                        <input type="tel" id="telefono" inputmode="numeric" maxlength="9" placeholder="9 dígitos, empieza con 9">
+                        <span class="msg"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" placeholder="correo@ejemplo.com">
+                        <span class="msg"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudiante">Nombre del estudiante</label>
+                        <input type="text" id="estudiante" placeholder="Nombres y apellidos">
+                        <span class="msg"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nacimiento">Fecha de nacimiento del estudiante</label>
+                        <input type="date" id="nacimiento">
+                        <span class="msg"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="grado">Grado al que postula</label>
+                        <select id="grado">
+                            <option value="">Selecciona…</option>
+                        </select>
+                        <span class="msg"></span>
+                    </div>
+
+                    <div class="campo ancho">
+                        <label for="obs">Observaciones (opcional)</label>
+                        <textarea id="obs" rows="3" maxlength="200" placeholder="Información adicional que desees compartir"></textarea>
+                        <span class="contador" id="contador">0 / 200</span>
+                    </div>
+
+                    <div class="campo ancho">
+                        <label style="display:flex;gap:10px;align-items:center;font-weight:normal;">
+                            <input type="checkbox" id="acepto">
+                            Declaro que los datos ingresados son verdaderos.
+                        </label>
+                        <span class="msg"></span>
+                    </div>
+                </div>
+
+                <div class="fila-botones">
+                    <button class="btn btn-amarillo" type="submit">Enviar solicitud</button>
+                    <button class="btn btn-claro" type="button" id="btnReset">Limpiar formulario</button>
+                    <a class="btn btn-claro" href="Niveles.html">Ver niveles y grados</a>
+                </div>
+            </form>
+        </section>
+
+        <!-- ENLACES INTERNOS -->
+        <section class="sec">
+            <div class="panel">
+                <h2 style="margin-top:0;">¿Tienes dudas?</h2>
+                <div class="fila-botones">
+                    <a class="btn" href="Contacto.html">Escríbenos</a>
+                    <a class="btn btn-claro" href="GuiaFamilias.html">Guía para familias</a>
+                    <a class="btn btn-claro" href="Ubicacion_1.html">Cómo llegar</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- VENTANA FLOTANTE -->
+    <div class="modal-fondo" id="modalFondo" aria-hidden="true">
+        <div class="modal-ventana" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+            <button class="modal-cerrar" id="modalCerrar" type="button" aria-label="Cerrar ventana">×</button>
+            <h3 id="modalTitulo"></h3>
+            <div id="modalCuerpo"></div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina">
+        <div class="pie-contenedor">
+            <div class="pie-columna">
+                <h4>I.E. N.° 40157 Jorge Luis Borges</h4>
+                <p>Ofrecemos educación primaria pública de calidad, formando niños con virtudes, valores y excelencia académica en el distrito de Miraflores.</p>
+                <p>📍 Calle Arturo Villegas 115, Miraflores - Arequipa</p>
+            </div>
+            <div class="pie-columna">
+                <h4>Visítanos en nuestras redes</h4>
+                <ul class="pie-enlaces">
+                    <li><a href="https://web.facebook.com/p/IE-40157-Jorge-Luis-Borges-100063559614949/" target="_blank">🌐 <strong>Facebook:</strong> I.E. 40157 Jorge Luis Borges</a></li>
+                    <li><a href="mailto:contacto@jorgeluisborges.edu.pe">✉️ <strong>Correo:</strong> contacto@jorgeluisborges.edu.pe</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pie-derechos">
+            <p>© I.E. N.° 40157 Jorge Luis Borges - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="comun.js"></script>
+    <script src="matricula.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>

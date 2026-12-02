@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agenda escolar de la I.E. Jorge Luis Borges">
+
+    <title>Agenda Escolar - I.E. 40157</title>
+
+    <link rel="stylesheet" href="estilosAgenda.css">
+    <script src="agendaEscolar.js" defer></script>
+<link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+        <span>I.E. N.° 40157 Jorge Luis Borges - Miraflores, Arequipa</span>
+        <span>UGEL Arequipa Sur</span>
+    </div>
+
+    <!-- MENU DE NAVEGACION -->
+        <header class="site">
+            <nav class="main-nav">
+
+                <!-- LOGO DE LA INSTITUCION -->
+                <a href="Inicio.html" class="brand">
+                    <img src="../img/JLB.jpg"
+                         alt="Escudo del colegio">
+
+                    <span class="brand-text">
+                        <span class="name">
+                            I.E. N.° 40157 <br>Jorge Luis Borges
+                        </span>
+                    </span>
+                </a>
+
+                <!-- BOTON MENU HAMBURGUESA PARA CELULARES -->
+                <button id="menuMovil"
+                        class="menu-movil"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="enlacesMenu">
+                    ☰ Menú
+                </button>
+
+                <!-- ENLACES DE NAVEGACION -->
+                <ul class="nav-links" id="enlacesMenu">
+
+                    <li>
+                        <a href="Inicio.html">Inicio</a>
+                    </li>
+
+                    <!-- GRUPO NOSOTROS -->
+                    <li class="nav-nosotros">
+
+                        <button id="btnNosotros"
+                                class="btn-nosotros"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="submenuNosotros">
+                            Nosotros ▾
+                        </button>
+
+                        <ul class="submenu-nosotros" id="submenuNosotros">
+
+                            <li><a href="QuienesSomos.html">Quiénes somos</a></li>
+
+                            <li><a href="Ubicacion_1.html">Ubicación</a></li>
+
+                            <li><a href="Contacto.html">Contacto</a></li>
+
+                            <li><a href="convivencia.html">Política y Valores</a></li>
+
+                            <li><a href="GuiaFamilias.html">Guía para familias</a></li>
+
+                        </ul>
+
+                    </li>
+
+                    <li><a href="Logros.html">Logros</a></li>
+
+                    <li><a href="Actividades.html">Actividades</a></li>
+
+                    <li><a href="Articulo.html">Blog</a></li>
+                    
+                    <li><a href="RecursosEducativos.html">Recursos Educativos</a></li>
+                    
+                    <li><a href="AgendaEscolar.html" class="active">Agenda Escolar</a></li>
+                    <li><a href="Pastoral.html">Pastoral</a></li>
+                    <li><a href="Niveles.html">Niveles</a></li>
+                    <li><a href="Matricula.html">Matrícula</a></li>
+                </ul>
+
+            </nav>
+        </header>
+    <!-- BANNER -->
+    <section class="hero">
+        <div class="hero-contenido">
+
+            <span class="etiqueta">
+                Comunidad educativa
+            </span>
+
+            <h1>Agenda Escolar</h1>
+
+            <p>
+                Conoce nuestras actividades académicas,
+                deportivas y familiares.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor">
+
+        <!-- BIENVENIDA -->
+        <p class="aviso">
+            <strong>¡Descubre nuestras actividades escolares!</strong>
+            Explora las diferentes propuestas educativas,
+            deportivas y familiares. Conoce nuevas oportunidades
+            para aprender, compartir y participar en nuestra
+            comunidad educativa.
+        </p>
+
+        <!-- ACTIVIDADES ESCOLARES -->
+        <section class="panel">
+
+            <h2>Explora las actividades</h2>
+
+            <p>
+                Selecciona una categoría o busca una actividad
+                para conocer más información.
+            </p>
+
+            <!-- FILTROS -->
+            <div class="herramientas">
+
+                <div class="campo">
+                    <label for="filtroCategoria">
+                        Categoría
+                    </label>
+
+                    <select id="filtroCategoria"></select>
+                </div>
+
+                <div class="campo">
+                    <label for="buscador">
+                        Buscar actividad
+                    </label>
+
+                    <input type="search"
+                           id="buscador"
+                           placeholder="Ejemplo: lectura">
+                </div>
+
+                <button id="btnLimpiar"
+                        class="btn secundario"
+                        type="button">
+                    Limpiar filtros
+                </button>
+
+                <button id="btnRecomendar"
+                        class="btn"
+                        type="button">
+                    Recomiéndame una actividad
+                </button>
+
+            </div>
+
+            <p id="estadoActividades" aria-live="polite"></p>
+
+            <!-- TARJETAS DE ACTIVIDADES -->
+            <div id="listaActividades" class="cuadricula">
+
+                <!-- ACTIVIDAD 1: ACADEMICO -->
+                <article class="tarjeta" data-categoria="Académico">
+
+                    <img src="../img/libros.jpg"
+                         alt="Libros para jornada de lectura">
+
+                    <div class="tarjeta-cuerpo">
+
+                        <span class="pill">Académico</span>
+
+                        <h3>Jornada de lectura</h3>
+
+                        <p>Fecha: Por confirmar</p>
+
+                        <p>
+                            Una actividad para fomentar el hábito
+                            de la lectura y mejorar la comprensión
+                            de textos. Los estudiantes podrán
+                            descubrir nuevas historias, compartir
+                            sus ideas y fortalecer su imaginación.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirDetalle(this)">
+                            Ver detalle
+                        </button>
+
+                    </div>
+                </article>
+
+                <!-- ACTIVIDAD 2: DEPORTE -->
+                <article class="tarjeta" data-categoria="Deporte">
+
+                    <img src="../img/actividadfisica.jpg"
+                         alt="Estudiantes participando en actividades deportivas">
+
+                    <div class="tarjeta-cuerpo">
+
+                        <span class="pill">Deporte</span>
+
+                        <h3>Encuentro deportivo</h3>
+
+                        <p>Fecha: Por confirmar</p>
+
+                        <p>
+                            Una jornada para practicar deportes
+                            y fomentar el trabajo en equipo.
+                            Mediante juegos y actividades físicas,
+                            los estudiantes fortalecerán la
+                            convivencia y el compañerismo.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirDetalle(this)">
+                            Ver detalle
+                        </button>
+
+                    </div>
+                </article>
+
+                <!-- ACTIVIDAD 3: FAMILIA -->
+                <article class="tarjeta" data-categoria="Familia">
+
+                    <img src="../img/escuelafamilia.jpeg"
+                         alt="Actividad de orientación educativa">
+
+                    <div class="tarjeta-cuerpo">
+
+                        <span class="pill">Familia</span>
+
+                        <h3>Escuela de familias</h3>
+
+                        <p>Fecha: Por confirmar</p>
+
+                        <p>
+                            Un espacio para orientar a los padres
+                            y familiares en el acompañamiento
+                            educativo. Se compartirán consejos
+                            para fortalecer la comunicación,
+                            los valores y el aprendizaje en casa.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirDetalle(this)">
+                            Ver detalle
+                        </button>
+
+                    </div>
+                </article>
+
+                <!-- ACTIVIDAD 4: ACADEMICO -->
+                <article class="tarjeta" data-categoria="Académico">
+
+                    <img src="../img/clase.jpg"
+                         alt="Estudiantes mostrando sus trabajos">
+
+                    <div class="tarjeta-cuerpo">
+
+                        <span class="pill">Académico</span>
+
+                        <h3>Muestra de trabajos</h3>
+
+                        <p>Fecha: Por confirmar</p>
+
+                        <p>
+                            Los estudiantes podrán presentar
+                            trabajos y proyectos realizados
+                            durante sus clases. Esta actividad
+                            permitirá compartir conocimientos
+                            y reconocer el esfuerzo de todos.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirDetalle(this)">
+                            Ver detalle
+                        </button>
+
+                    </div>
+                </article>
+
+                <!-- ACTIVIDAD 5: DEPORTE -->
+                <article class="tarjeta" data-categoria="Deporte">
+
+                    <img src="../img/deporte.jpeg"
+                         alt="Ilustración de actividad deportiva">
+
+                    <div class="tarjeta-cuerpo">
+
+                        <span class="pill">Deporte</span>
+
+                        <h3>Recreación activa</h3>
+
+                        <p>Fecha: Por confirmar</p>
+
+                        <p>
+                            Una oportunidad para disfrutar
+                            de juegos recreativos y actividades
+                            de movimiento. Los participantes
+                            desarrollarán habilidades sociales
+                            y aprenderán a compartir en equipo.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirDetalle(this)">
+                            Ver detalle
+                        </button>
+
+                    </div>
+                </article>
+
+                <!-- ACTIVIDAD 6: FAMILIA -->
+                <article class="tarjeta" data-categoria="Familia">
+
+                    <img src="../img/lecturafamiliar.jpeg"
+                         alt="Ambiente escolar del colegio">
+
+                    <div class="tarjeta-cuerpo">
+
+                        <span class="pill">Familia</span>
+
+                        <h3>Lectura en familia</h3>
+
+                        <p>Fecha: Por confirmar</p>
+
+                        <p>
+                            Una actividad para compartir
+                            momentos de lectura entre estudiantes
+                            y familiares. Leer juntos permite
+                            mejorar la comprensión, fortalecer
+                            la comunicación y disfrutar
+                            del aprendizaje en casa.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirDetalle(this)">
+                            Ver detalle
+                        </button>
+
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- MENSAJE CUANDO NO HAY RESULTADOS -->
+            <p id="mensajeVacio" class="vacio" hidden>
+                No se encontraron actividades.
+                Prueba con otra categoría o palabra.
+            </p>
+
+        </section>
+
+        <!-- INFORMACION ADICIONAL -->
+        <section class="bloque-informativo">
+
+            <img src="../img/ninos.jpg"
+                 alt="Participación de estudiantes en el colegio">
+
+            <div>
+
+                <h2>Participación escolar</h2>
+
+                <p>
+                    Las actividades escolares permiten
+                    desarrollar habilidades, fortalecer
+                    valores y promover la convivencia
+                    entre estudiantes y familias.
+                </p>
+
+                <p>
+                    Conoce más sobre las experiencias
+                    educativas y las actividades que
+                    enriquecen nuestra comunidad escolar.
+                </p>
+
+                <a href="Actividades.html" class="btn">
+                    Conocer más actividades
+                </a>
+
+            </div>
+
+        </section>
+<section class="plan-escolar">
+
+    <h2>Mi plan de actividades escolares</h2>
+
+    <p>Organiza tus actividades y distribuye
+       mejor tu tiempo durante la semana.</p>
+
+    <form id="formPlan" onsubmit="guardarPlan(event)">
+
+        <label>Nombre de la actividad:</label>
+        <input type="text" id="nombrePlan" required>
+
+        <label>Categoría:</label>
+        <select id="categoriaPlan">
+            <option>Académico</option>
+            <option>Deporte</option>
+            <option>Familia</option>
+        </select>
+
+        <label>Duración en minutos:</label>
+        <input type="number" id="minutosPlan"
+               min="1" required>
+
+        <button type="submit" id="btnGuardarPlan">
+            Agregar actividad
+        </button>
+
+    </form>
+
+    <div class="opciones-plan">
+
+        <input type="text" id="buscarPlan"
+               placeholder="Buscar actividad"
+               oninput="mostrarPlan()">
+
+        <button onclick="ordenarPlan()">
+            Ordenar A-Z
+        </button>
+
+        <button onclick="mostrarTodoPlan()">
+            Mostrar todo
+        </button>
+
+    </div>
+
+    <div class="tabla-plan">
+        <table>
+            <thead>
+                <tr>
+                    <th>Actividad</th>
+                    <th>Categoría</th>
+                    <th>Minutos</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaPlan"></tbody>
+        </table>
+    </div>
+
+    <p id="totalPlan"></p>
+    <p id="resumenPlan"></p>
+
+</section>
+    </main>
+
+    <!-- VENTANA FLOTANTE -->
+    <div id="modalAgenda" class="modal" hidden>
+
+        <div class="modal-fondo" id="fondoAgenda"></div>
+
+        <div class="modal-caja"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modalTitulo">
+
+            <button id="cerrarAgenda"
+                    class="cerrar"
+                    type="button">
+                ×
+            </button>
+
+            <h2 id="modalTitulo"></h2>
+
+            <p id="modalCategoria" class="modal-dato"></p>
+
+            <p id="modalFecha" class="modal-dato"></p>
+
+            <p id="modalDescripcion"></p>
+
+            <button id="aceptarAgenda"
+                    class="btn"
+                    type="button">
+                Entendido
+            </button>
+
+        </div>
+    </div>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="pie-pagina">
+
+        <div class="pie-contenedor">
+
+            <div>
+                <h3>I.E. N.° 40157 Jorge Luis Borges</h3>
+                <p>
+                    Educación con valores en
+                    Miraflores, Arequipa.
+                </p>
+            </div>
+
+            <div>
+                <h3>Enlaces institucionales</h3>
+                <p>
+                    <a href="Contacto.html">Contacto</a> |
+                    <a href="GuiaFamilias.html">Guía para familias</a>
+                </p>
+            </div>
+
+        </div>
+
+        <p class="pie-derechos">
+            © I.E. N.° 40157 Jorge Luis Borges
+        </p>
+
+    </footer>
+
+<script src="menu.js" defer></script>
+
+</body>
+</html>

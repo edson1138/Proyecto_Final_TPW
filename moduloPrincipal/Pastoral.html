@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pastoral | I.E. 40157 Jorge Luis Borges</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #1f2933;
+            background-color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ENCABEZADO INSTITUCIONAL */
+
+        .site {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255,255,255,0.98);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .main-nav {
+            width: 90%;
+            max-width: 1180px;
+            margin: auto;
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #073969;
+            font-weight: bold;
+        }
+
+        .brand img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .name {
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #293946;
+            font-size: 0.88rem;
+            font-weight: 650;
+            position: relative;
+            padding-bottom: 6px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #0b5e9b;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 3px;
+            background-color: #f2bd2e;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .btn-nosotros {
+            background: transparent;
+            border: none;
+            color: #293946;
+            font-size: 0.88rem;
+            font-weight: 650;
+            cursor: pointer;
+            padding: 0 0 6px;
+        }
+
+        .submenu-nosotros {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: white;
+            padding: 8px 0;
+            margin: 0;
+            list-style: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            z-index: 2000;
+        }
+
+        .submenu-nosotros.abierto {
+            display: block;
+        }
+
+        .submenu-nosotros li a {
+            display: block;
+            padding: 12px 16px;
+        }
+
+        .nav-nosotros {
+            position: relative;
+            list-style: none;
+        }
+
+        .menu-movil {
+            display: none;
+            background: #073969;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* BANNER PRINCIPAL (igual que Recursos Educativos) */
+
+        .banner-pastoral {
+            background:
+                linear-gradient(#064578e8, #167ca4d8),
+                url("../img/libros.jpg") center/cover;
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .banner-contenido {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .banner-pastoral h1 {
+            font-size: 42px;
+            margin: 12px 0;
+        }
+
+        .banner-pastoral p {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background-color: #f2bd2e;
+            color: #173452;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* CARRUSEL */
+
+        .contenedor-carrusel {
+            width: 90%;
+            max-width: 1050px;
+            margin: 45px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            background: #073969;
+        }
+
+        .carrusel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .diapositiva {
+            min-width: 100%;
+            height: 450px;
+            position: relative;
+        }
+
+        .diapositiva img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .texto-carrusel {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 35px 20px 25px;
+            color: white;
+            text-align: center;
+            background: linear-gradient(
+                transparent,
+                rgba(0,0,0,0.75)
+            );
+        }
+
+        .texto-carrusel h2 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .flecha {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: rgba(7,57,105,0.8);
+            color: white;
+            font-size: 28px;
+            width: 45px;
+            height: 50px;
+            cursor: pointer;
+            border-radius: 6px;
+            z-index: 2;
+        }
+
+        .flecha:hover {
+            background: #f2bd2e;
+            color: #073969;
+        }
+
+        .anterior {
+            left: 12px;
+        }
+
+        .siguiente {
+            right: 12px;
+        }
+
+        .indicadores {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: white;
+        }
+
+        .indicador {
+            width: 12px;
+            height: 12px;
+            border: none;
+            border-radius: 50%;
+            background: #b8c5d1;
+            cursor: pointer;
+        }
+
+        .indicador.activo {
+            background: #073969;
+        }
+
+        /* SECCIONES */
+
+        .contenedor {
+            width: min(1100px, 90%);
+            margin: 55px auto;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            color: #073969;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .introduccion {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            text-align: justify;
+        }
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+            border-top: 5px solid #f2bd2e;
+        }
+
+        .tarjeta h3 {
+            color: #073969;
+        }
+
+        .tarjeta p {
+            color: #475569;
+        }
+
+        .icono-pastoral {
+            font-size: 38px;
+        }
+
+        /* ACTIVIDADES */
+
+        .actividades {
+            background: #eef6ff;
+            padding: 45px 20px;
+        }
+
+        .lista-actividades {
+            max-width: 850px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .actividad {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #f2bd2e;
+        }
+
+        .actividad h3 {
+            color: #073969;
+            margin-top: 0;
+        }
+
+        /* PIE DE PAGINA */
+
+        .pie-pagina {
+            background: #073969;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 60px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .menu-movil {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                gap: 0;
+                margin-top: 12px;
+                background: white;
+                align-items: stretch;
+            }
+
+            .nav-links.mostrar {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links > li > a {
+                display: block;
+                padding: 14px;
+                text-align: center;
+                border-bottom: 1px solid #dce5ef;
+            }
+
+            .btn-nosotros {
+                width: 100%;
+                padding: 14px;
+                border-bottom: 1px solid #dce5ef;
+            }
+
+            .submenu-nosotros {
+                position: static;
+                width: 100%;
+                box-shadow: none;
+                border-radius: 0;
+                background: #f5f7fa;
+            }
+
+            .submenu-nosotros a {
+                text-align: center;
+            }
+
+            .diapositiva {
+                height: 320px;
+            }
+
+            .tarjetas {
+                grid-template-columns: 1fr;
+            }
+
+            .lista-actividades {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .brand img {
+                width: 45px;
+                height: 45px;
+            }
+
+            .name {
+                font-size: 0.82rem;
+            }
+
+            .banner-pastoral {
+                padding: 45px 15px;
+            }
+
+            .banner-pastoral h1 {
+                font-size: 30px;
+            }
+
+            .contenedor-carrusel {
+                width: 94%;
+                margin: 30px auto;
+            }
+
+            .diapositiva {
+                height: 250px;
+            }
+
+            .texto-carrusel h2 {
+                font-size: 1.2rem;
+            }
+
+            .introduccion {
+                padding: 22px;
+            }
+
+            .flecha {
+                width: 35px;
+                height: 42px;
+                font-size: 22px;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header class="site">
+
+        <nav class="main-nav">
+
+            <a href="Inicio.html" class="brand">
+                <img src="../img/JLB.jpg" alt="Escudo del colegio">
+
+                <span class="name">
+                    I.E. N.° 40157<br>
+                    Jorge Luis Borges
+                </span>
+            </a>
+
+            <button id="menuMovil"
+                    class="menu-movil"
+                    type="button"
+                    aria-expanded="false">
+                ☰ Menú
+            </button>
+
+            <ul class="nav-links" id="enlacesMenu">
+
+                <li>
+                    <a href="Inicio.html">Inicio</a>
+                </li>
+
+                <li class="nav-nosotros">
+
+                    <button id="btnNosotros"
+                            class="btn-nosotros"
+                            type="button"
+                            aria-expanded="false">
+                        Nosotros ▾
+                    </button>
+
+                    <ul class="submenu-nosotros" id="submenuNosotros">
+                        <li><a href="QuienesSomos.html">Quiénes somos</a></li>
+                        <li><a href="Ubicacion_1.html">Ubicación</a></li>
+                        <li><a href="Contacto.html">Contacto</a></li>
+                        <li><a href="convivencia.html">Política y Valores</a></li>
+                        <li><a href="GuiaFamilias.html">Guía para familias</a></li>
+                    </ul>
+
+                </li>
+
+                <li><a href="Logros.html">Logros</a></li>
+                <li><a href="Actividades.html">Actividades</a></li>
+                <li><a href="Articulo.html">Blog</a></li>
+                <li><a href="RecursosEducativos.html">Recursos Educativos</a></li>
+                <li><a href="AgendaEscolar.html">Agenda Escolar</a></li>
+                <li><a href="Pastoral.html" class="active">Pastoral</a></li>
+                    <li><a href="Niveles.html">Niveles</a></li>
+                    <li><a href="Matricula.html">Matrícula</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- BANNER -->
+
+    <section class="banner-pastoral">
+        <div class="banner-contenido">
+            <span class="etiqueta">Valores y comunidad</span>
+            <h1>Pastoral Educativa</h1>
+            <p>
+                Formamos personas con valores, solidaridad, respeto,
+                amor al prójimo y compromiso con nuestra comunidad.
+            </p>
+        </div>
+    </section>
+
+    <!-- CARRUSEL DE IMAGENES -->
+
+    <section class="contenedor-carrusel">
+
+        <div class="carrusel" id="carrusel">
+
+            <div class="diapositiva">
+                <img src="../img/colegio2.jpg" alt="Comunidad educativa">
+                <div class="texto-carrusel">
+                    <h2>Fe y esperanza</h2>
+                </div>
+            </div>
+
+            <div class="diapositiva">
+                <img src="../img/colegio3.jpg" alt="Actividades escolares">
+                <div class="texto-carrusel">
+                    <h2>Formación en valores</h2>
+                </div>
+            </div>
+
+            <div class="diapositiva">
+                <img src="../img/colegio4.jpg" alt="Convivencia escolar">
+                <div class="texto-carrusel">
+                    <h2>Unidos en comunidad</h2>
+                </div>
+            </div>
+
+            <div class="diapositiva">
+                <img src="../img/colegio5.jpg" alt="Comunidad institucional">
+                <div class="texto-carrusel">
+                    <h2>Servicio y solidaridad</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="flecha anterior" id="anterior"
+                aria-label="Imagen anterior">
+            &#10094;
+        </button>
+
+        <button class="flecha siguiente" id="siguiente"
+                aria-label="Imagen siguiente">
+            &#10095;
+        </button>
+
+        <div class="indicadores" id="indicadores"></div>
+
+    </section>
+
+    <!-- INTRODUCCION -->
+
+    <section class="contenedor">
+
+        <h2 class="titulo-seccion">¿Qué es la Pastoral Educativa?</h2>
+
+        <div class="introduccion">
+
+            <p>
+                La Pastoral Educativa es un espacio de formación humana
+                y espiritual que promueve valores cristianos dentro de
+                nuestra comunidad educativa.
+            </p>
+
+            <p>
+                A través de diferentes actividades, buscamos fortalecer
+                la fe, el respeto, la solidaridad, la fraternidad y el
+                compromiso con los demás.
+            </p>
+
+            <p>
+                Nuestra institución fomenta una educación integral,
+                donde cada estudiante pueda desarrollar sus capacidades
+                y aprender a convivir con responsabilidad y empatía.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- MISION Y OBJETIVOS -->
+
+    <section class="contenedor">
+
+        <h2 class="titulo-seccion">Nuestra misión pastoral</h2>
+
+        <div class="tarjetas">
+
+            <article class="tarjeta">
+                <div class="icono-pastoral">❤️</div>
+                <h3>Amor al prójimo</h3>
+                <p>
+                    Promover el respeto, la empatía y el apoyo
+                    hacia todas las personas.
+                </p>
+            </article>
+
+            <article class="tarjeta">
+                <div class="icono-pastoral">🙏</div>
+                <h3>Formación espiritual</h3>
+                <p>
+                    Fortalecer la reflexión, la fe y el crecimiento
+                    espiritual de la comunidad educativa.
+                </p>
+            </article>
+
+            <article class="tarjeta">
+                <div class="icono-pastoral">🤝</div>
+                <h3>Solidaridad</h3>
+                <p>
+                    Incentivar acciones de ayuda, colaboración
+                    y servicio a los demás.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- ACTIVIDADES -->
+
+    <section class="actividades">
+
+        <h2 class="titulo-seccion">Actividades pastorales</h2>
+
+        <div class="lista-actividades">
+
+            <article class="actividad">
+                <h3>Celebraciones religiosas</h3>
+                <p>
+                    Espacios de encuentro, oración y reflexión
+                    para fortalecer la vida espiritual.
+                </p>
+            </article>
+
+            <article class="actividad">
+                <h3>Campañas solidarias</h3>
+                <p>
+                    Acciones de apoyo y colaboración dirigidas
+                    a quienes más lo necesitan.
+                </p>
+            </article>
+
+            <article class="actividad">
+                <h3>Jornadas de reflexión</h3>
+                <p>
+                    Actividades para promover la convivencia,
+                    el respeto y los valores.
+                </p>
+            </article>
+
+            <article class="actividad">
+                <h3>Convivencia escolar</h3>
+                <p>
+                    Encuentros que fomentan la fraternidad,
+                    la unión y el compañerismo.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- MENSAJE FINAL -->
+
+    <section class="contenedor">
+
+        <div class="introduccion" style="text-align:center;">
+
+            <h2 style="color:#073969;">
+                Educar con fe, amor y valores
+            </h2>
+
+            <p>
+                Nuestra comunidad educativa continúa trabajando
+                por una formación integral, basada en el respeto,
+                la solidaridad y el servicio.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- PIE DE PAGINA -->
+
+    <footer class="pie-pagina">
+
+        <p>
+            I.E. N.° 40157 Jorge Luis Borges
+        </p>
+
+        <p>
+            Pastoral Educativa | Formación en valores y solidaridad
+        </p>
+
+        <p>
+            © 2026 - Todos los derechos reservados
+        </p>
+
+    </footer>
+
+    <script src="pastoral.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>

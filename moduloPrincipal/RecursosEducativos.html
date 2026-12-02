@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Recursos educativos del colegio Jorge Luis Borges">
+
+    <title>Recursos Educativos - I.E. 40157</title>
+
+    <link rel="stylesheet" href="estilosRecursos.css">
+    
+<link rel="stylesheet" href="menu.css">
+    
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+        <span>I.E. N.° 40157 Jorge Luis Borges - Miraflores, Arequipa</span>
+        <span>UGEL Arequipa Sur</span>
+    </div>
+
+    <!-- MENU DE NAVEGACION -->
+        <header class="site">
+            <nav class="main-nav">
+
+                <!-- LOGO DE LA INSTITUCION -->
+                <a href="Inicio.html" class="brand">
+                    <img src="../img/JLB.jpg"
+                         alt="Escudo del colegio">
+
+                    <span class="brand-text">
+                        <span class="name">
+                            I.E. N.° 40157 <br>Jorge Luis Borges
+                        </span>
+                    </span>
+                </a>
+
+                <!-- BOTON MENU HAMBURGUESA PARA CELULARES -->
+                <button id="menuMovil"
+                        class="menu-movil"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="enlacesMenu">
+                    ☰ Menú
+                </button>
+
+                <!-- ENLACES DE NAVEGACION -->
+                <ul class="nav-links" id="enlacesMenu">
+
+                    <li>
+                        <a href="Inicio.html">Inicio</a>
+                    </li>
+
+                    <!-- GRUPO NOSOTROS -->
+                    <li class="nav-nosotros">
+
+                        <button id="btnNosotros"
+                                class="btn-nosotros"
+                                type="button"
+                                aria-expanded="false"
+                                aria-controls="submenuNosotros">
+                            Nosotros ▾
+                        </button>
+
+                        <ul class="submenu-nosotros" id="submenuNosotros">
+
+                            <li><a href="QuienesSomos.html">Quiénes somos</a></li>
+
+                            <li><a href="Ubicacion_1.html">Ubicación</a></li>
+
+                            <li><a href="Contacto.html">Contacto</a></li>
+
+                            <li><a href="convivencia.html">Política y Valores</a></li>
+
+                            <li><a href="GuiaFamilias.html">Guía para familias</a></li>
+
+                        </ul>
+
+                    </li>
+
+                    <li><a href="Logros.html">Logros</a></li>
+
+                    <li><a href="Actividades.html">Actividades</a></li>
+
+                    <li><a href="Articulo.html">Blog</a></li>
+                    
+                    <li><a href="RecursosEducativos.html" class="active">Recursos Educativos</a></li>
+                    
+                    <li><a href="AgendaEscolar.html">Agenda Escolar</a></li>
+               <li><a href="Pastoral.html">Pastoral</a></li>
+                    <li><a href="Niveles.html">Niveles</a></li>
+                    <li><a href="Matricula.html">Matrícula</a></li>
+                </ul>
+
+            </nav>
+        </header>
+
+    <!-- BANNER -->
+    <section class="hero">
+        <div class="hero-contenido">
+            <span class="etiqueta">Aprendemos juntos</span>
+            <h1>Recursos Educativos</h1>
+            <p>
+                Materiales para aprender en casa y actividades
+                interactivas para nuestros estudiantes.
+            </p>
+        </div>
+    </section>
+
+    <main class="contenedor">
+
+        <!-- BIENVENIDA -->
+        <p class="aviso">
+            <strong>¡Bienvenidos a nuestro espacio de aprendizaje!</strong>
+            Aquí encontrarás recursos de lectura, matemática y ciencias
+            para reforzar tus conocimientos. Explora los materiales,
+            descubre nuevas formas de aprender y participa en
+            nuestro reto educativo.
+        </p>
+
+        <!-- RECURSOS EDUCATIVOS -->
+        <section class="panel">
+
+            <h2>Explorar materiales</h2>
+
+            <div class="herramientas">
+
+                <div class="campo">
+                    <label for="filtroTema">Seleccionar área</label>
+
+                    <select id="filtroTema">
+                        <option value="Todos">Todos</option>
+                        <option value="Lectura">Lectura</option>
+                        <option value="Matemática">Matemática</option>
+                        <option value="Ciencias">Ciencias</option>
+                    </select>
+                </div>
+
+                <div class="campo campo-amplio">
+                    <p id="descripcionTema" class="ayuda">
+                        Materiales de todas las áreas educativas.
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="contador">
+                Recursos encontrados:
+                <strong id="totalRecursos">6</strong>
+            </p>
+
+            <div class="cuadricula" id="listaRecursos">
+
+                <!-- RECURSO 1: LECTURA -->
+                <article class="tarjeta" data-area="Lectura">
+
+                    <img src="../img/libros.jpg"
+                         alt="Libros de lectura">
+
+                    <div class="tarjeta-cuerpo">
+                        <span class="pill">Lectura</span>
+
+                        <h3>Leer cada día</h3>
+
+                        <p>
+                            Dedica unos minutos diarios a leer cuentos
+                            o libros de tu interés. Después de leer,
+                            comenta lo que aprendiste y comparte tus
+                            ideas con tu familia.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirRecomendacion(this)">
+                            Ver recomendación
+                        </button>
+                    </div>
+
+                </article>
+
+                <!-- RECURSO 2: LECTURA -->
+                <article class="tarjeta" data-area="Lectura">
+
+                    <img src="../img/lecturas.jpeg"
+                         alt="Estudiantes en clase">
+
+                    <div class="tarjeta-cuerpo">
+                        <span class="pill">Lectura</span>
+
+                        <h3>Comprender un cuento</h3>
+
+                        <p>
+                            Lee el cuento con atención e identifica
+                            los personajes principales. Reconoce cómo
+                            comienza la historia, qué sucede durante
+                            el desarrollo y cómo termina.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirRecomendacion(this)">
+                            Ver recomendación
+                        </button>
+                    </div>
+
+                </article>
+
+                <!-- RECURSO 3: MATEMATICA -->
+                <article class="tarjeta" data-area="Matemática">
+
+                    <img src="../img/clase.jpg"
+                         alt="Ejercicios de sumas">
+
+                    <div class="tarjeta-cuerpo">
+                        <span class="pill">Matemática</span>
+
+                        <h3>Sumas sencillas</h3>
+
+                        <p>
+                            Practica las sumas utilizando objetos
+                            como lápices, cuadernos o fichas.
+                            Cuenta las cantidades paso a paso
+                            y comprueba tus respuestas para mejorar
+                            tus habilidades matemáticas.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirRecomendacion(this)">
+                            Ver recomendación
+                        </button>
+                    </div>
+
+                </article>
+
+                <!-- RECURSO 4: MATEMATICA -->
+                <article class="tarjeta" data-area="Matemática">
+
+                    <img src="../img/JLB5.jpg"
+                         alt="Material escolar de matemáticas">
+
+                    <div class="tarjeta-cuerpo">
+                        <span class="pill">Matemática</span>
+
+                        <h3>Resolver problemas</h3>
+
+                        <p>
+                            Lee cuidadosamente cada problema e
+                            identifica los datos importantes.
+                            Selecciona la operación matemática
+                            adecuada, resuelve paso a paso y
+                            verifica que tu respuesta sea correcta.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirRecomendacion(this)">
+                            Ver recomendación
+                        </button>
+                    </div>
+
+                </article>
+
+                <!-- RECURSO 5: CIENCIAS -->
+                <article class="tarjeta" data-area="Ciencias">
+
+                    <img src="../img/colegio.jpg"
+                         alt="Entorno escolar">
+
+                    <div class="tarjeta-cuerpo">
+                        <span class="pill">Ciencias</span>
+
+                        <h3>Cuidar el entorno</h3>
+
+                        <p>
+                            Mantén limpios los espacios de tu colegio
+                            y comunidad. Separa los residuos,
+                            evita desperdiciar el agua y participa
+                            en actividades que ayuden a proteger
+                            el ambiente.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirRecomendacion(this)">
+                            Ver recomendación
+                        </button>
+                    </div>
+
+                </article>
+
+                <!-- RECURSO 6: CIENCIAS -->
+                <article class="tarjeta" data-area="Ciencias">
+
+                    <img src="../img/actividadfisica.jpg"
+                         alt="Actividad física escolar">
+
+                    <div class="tarjeta-cuerpo">
+                        <span class="pill">Ciencias</span>
+
+                        <h3>Hábitos saludables</h3>
+
+                        <p>
+                            Cuida tu salud consumiendo alimentos
+                            variados y bebiendo suficiente agua.
+                            Realiza actividades físicas, descansa
+                            adecuadamente y mantén buenos hábitos
+                            de higiene todos los días.
+                        </p>
+
+                        <button class="btn" type="button"
+                                onclick="abrirRecomendacion(this)">
+                            Ver recomendación
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- RETO EDUCATIVO -->
+        <section class="panel panel-reto">
+
+            <div class="reto-cabecera">
+                <div>
+                    <span class="etiqueta etiqueta-azul">
+                        Práctica escolar
+                    </span>
+
+                    <h2>Pon a prueba lo aprendido</h2>
+
+                    <p>
+                        Responde 15 preguntas y observa
+                        tu resultado al finalizar.
+                    </p>
+                </div>
+
+                <img src="../img/estudio.svg"
+                     alt="Icono de estudio"
+                     class="icono-grande">
+            </div>
+
+            <button id="btnEmpezar" class="btn" type="button">
+                Comenzar reto
+            </button>
+
+            <div id="zonaReto" hidden>
+
+                <p id="avanceReto" class="contador"></p>
+
+                <h3 id="preguntaActual"></h3>
+
+                <div id="opciones" class="opciones">
+                    <button type="button" onclick="responder(0)">
+                        Opción 1
+                    </button>
+
+                    <button type="button" onclick="responder(1)">
+                        Opción 2
+                    </button>
+
+                    <button type="button" onclick="responder(2)">
+                        Opción 3
+                    </button>
+                </div>
+
+                <p id="mensajeReto"></p>
+
+                <button id="btnSiguiente" class="btn"
+                        type="button" hidden>
+                    Siguiente pregunta
+                </button>
+
+            </div>
+
+            <div id="resultadoFinal"
+                 class="resultado-final" hidden>
+            </div>
+
+            <button id="btnReiniciar"
+                    class="btn secundario"
+                    type="button" hidden>
+                Repetir reto
+            </button>
+
+        </section>
+
+        <!-- APRENDIZAJE EN FAMILIA -->
+        <section class="bloque-informativo">
+
+            <img src="../img/lecturafamiliar.jpeg"
+                 alt="Libros educativos">
+
+            <div>
+                <h2>Aprendizaje en familia</h2>
+
+                <p>
+                    La lectura y las actividades en casa
+                    ayudan a reforzar los conocimientos
+                    adquiridos en el aula.
+                </p>
+
+                <a href="GuiaFamilias.html" class="btn">
+                    Ir a la guía para familias
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- VENTANA FLOTANTE -->
+    <div id="modalRecursos" class="modal" hidden>
+
+        <div class="modal-fondo"
+             onclick="cerrarModal()"></div>
+
+        <div class="modal-caja"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modalTitulo">
+
+            <button class="cerrar" type="button"
+                    onclick="cerrarModal()">
+                ×
+            </button>
+
+            <h2 id="modalTitulo"></h2>
+
+            <p id="modalArea" class="modal-dato"></p>
+
+            <p id="modalConsejo"></p>
+
+            <button class="btn" type="button"
+                    onclick="cerrarModal()">
+                Entendido
+            </button>
+
+        </div>
+    </div>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="pie-pagina">
+        <div class="pie-contenedor">
+
+            <div>
+                <h3>I.E. N.° 40157 Jorge Luis Borges</h3>
+                <p>
+                    Educación con valores en
+                    Miraflores, Arequipa.
+                </p>
+            </div>
+
+            <div>
+                <h3>Enlaces institucionales</h3>
+                <p>
+                    <a href="Contacto.html">Contacto</a> |
+                    <a href="AgendaEscolar.html">Agenda escolar</a>
+                </p>
+            </div>
+
+        </div>
+
+        <p class="pie-derechos">
+            © I.E. N.° 40157 Jorge Luis Borges
+        </p>
+    </footer>
+    <script src="recursosEducativos.js" defer></script>
+    <script src="menu.js" defer></script>
+</body>
+</html>

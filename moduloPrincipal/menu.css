@@ -1,0 +1,236 @@
+/* =========================================================
+   menu.css - Menú de navegación responsivo (todas las páginas)
+   Se enlaza al final del <head> en cada HTML.
+   Funciona junto con menu.js
+   ========================================================= */
+
+/* ---------- BARRA ---------- */
+header.site .main-nav {
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header.site .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    min-width: 0;
+}
+
+header.site .brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* ---------- BOTÓN HAMBURGUESA (oculto en computadora) ---------- */
+header.site .menu-movil {
+    display: none;
+    background-color: #073969;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+header.site .menu-movil:hover,
+header.site .menu-movil:focus-visible {
+    background-color: #0b5e9b;
+}
+
+/* ---------- ENLACES (computadora) ---------- */
+header.site .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+}
+
+header.site .nav-links li {
+    list-style: none;
+}
+
+/* ---------- SUBMENÚ NOSOTROS (computadora) ---------- */
+header.site .nav-nosotros {
+    position: relative;
+}
+
+header.site .btn-nosotros {
+    background: transparent;
+    border: none;
+    color: #293946;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 0 0 6px;
+}
+
+header.site .btn-nosotros:hover {
+    color: #0b5e9b;
+}
+
+header.site .nav-nosotros .submenu-nosotros {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    margin: 0;
+    padding: 8px 0;
+    list-style: none;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    z-index: 99999;
+}
+
+header.site .nav-nosotros .submenu-nosotros.abierto {
+    display: block;
+}
+
+header.site .nav-nosotros .submenu-nosotros li a {
+    display: block;
+    padding: 12px 16px;
+    color: #293946;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+header.site .nav-nosotros .submenu-nosotros li a::after {
+    display: none;
+}
+
+header.site .nav-nosotros .submenu-nosotros li a:hover {
+    background-color: #e5f1fc;
+    color: #0b5e9b;
+}
+
+/* =========================================================
+   TABLETS Y CELULARES: menú hamburguesa
+   ========================================================= */
+@media (max-width: 1100px) {
+
+    header.site .main-nav {
+        width: 94%;
+        padding: 10px 0;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    header.site .menu-movil {
+        display: block;
+        margin-left: auto;
+    }
+
+    /* Menú cerrado por defecto */
+    header.site .nav-links {
+        display: none;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        justify-content: flex-start;
+        flex-basis: 100%;
+        width: 100%;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        max-height: 70vh;
+        overflow-y: auto;
+        background-color: #fff;
+        border-top: 1px solid #dce5ef;
+    }
+
+    /* Menú abierto */
+    header.site .nav-links.mostrar {
+        display: flex;
+    }
+
+    header.site .nav-links li {
+        width: 100%;
+    }
+
+    header.site .nav-links a {
+        display: block;
+        padding: 14px;
+        text-align: center;
+        border-bottom: 1px solid #dce5ef;
+    }
+
+    header.site .nav-links a:hover {
+        background-color: #e5f1fc;
+    }
+
+    header.site .nav-links a::after {
+        display: none;
+    }
+
+    header.site .nav-links a.active {
+        background-color: #e5f1fc;
+        border-left: 4px solid #f2bd2e;
+    }
+
+    /* Submenú Nosotros dentro del menú hamburguesa */
+    header.site .nav-nosotros {
+        width: 100%;
+    }
+
+    header.site .btn-nosotros {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        text-align: center;
+        border-bottom: 1px solid #dce5ef;
+    }
+
+    header.site .nav-nosotros .submenu-nosotros {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: #f5f7fa;
+    }
+
+    header.site .nav-nosotros .submenu-nosotros li a {
+        text-align: center;
+        white-space: normal;
+        padding: 12px;
+    }
+}
+
+/* Celulares pequeños */
+@media (max-width: 480px) {
+    header.site .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    header.site .brand .name {
+        font-size: 0.8rem;
+    }
+
+    header.site .menu-movil {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+}
