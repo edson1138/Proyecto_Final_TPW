@@ -40,4 +40,6 @@ https://github.com/edson1138/Proyecto_Final_TPW
 
 ### Informe final del proyecto
 
-[Visualizar informe final](Informe_Final_TPW_actualizado.pdf)
+### Informe final del proyecto
+
+[Visualizar informe final](Presentación_Informe_Proyecto_Final_Taller_Web.pdf)
